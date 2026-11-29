@@ -14,9 +14,12 @@
 #
 # PUBLIC KEY (bắt buộc — KHÔNG có sẵn trong script):
 #   Script cần public key SSH của máy ảo Muse của BẠN (mỗi người
-#   một key khác nhau, không dùng chung). Lấy key bằng cách:
-#     - Trên máy ảo Muse:  cat ~/.ssh/id_ed25519.pub
-#     - Chưa có key:      ssh-keygen -t ed25519 (rồi cat file .pub)
+#   một key khác nhau, không dùng chung). Lấy key bằng cách HỎI
+#   MUSE CỦA BẠN: bảo Muse in public key SSH của máy ảo ra cho
+#   bạn copy (Muse tự chạy `cat ~/.ssh/id_ed25519.pub` trên máy
+#   ảo của nó — bạn KHÔNG chạy lệnh này trên máy Windows được).
+#     - Nếu Muse chưa có key: bảo nó chạy `ssh-keygen -t ed25519`
+#       rồi in file .pub ra cho bạn.
 #   Chạy script với key:  .\onboard-may-moi.ps1 -PublicKey 'ssh-ed25519 AAAA...'
 #   Hoặc để script tự hỏi và dán key vào khi nó hỏi.
 #   Key này là PUBLIC key (chia sẻ được) — không phải private key.
@@ -26,7 +29,9 @@
 #   - Chạy file này bằng PowerShell với quyền Administrator
 #     (chuột phải > "Run with PowerShell" và chọn chạy Admin,
 #     hoặc mở PowerShell Admin rồi gọi file).
-#   - Máy phải đang chạy Tailscale (để máy ảo tới được qua tailnet).
+#   - Máy phải đang chạy Tailscale (để máy ảo tới được qua tailnet)
+#     — xem Bước 0 trong README.md: phải đăng nhập CÙNG tài khoản
+#     Tailscale với Muse, kiểm tra bằng `tailscale ip -4`.
 #   - Chạy xong, gửi cho Muse 3 thứ in ở cuối: tên máy, tên user,
 #     IP tailnet. Muse sẽ kiểm tra từ máy ảo (thấy banner SSH và
 #     đăng nhập bằng key được) rồi ghi nhận máy này.

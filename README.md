@@ -2,32 +2,70 @@
 
 Đưa một máy Windows vào danh sách máy Muse làm việc được qua SSH — để Muse chạy lệnh, đọc/ghi file và dùng toolchain ngay trên máy đó, thay vì trả lời "không làm được" vì máy ảo thiếu môi trường.
 
-Repo này dùng chung cho mọi người. Script không chứa sẵn key hay thông tin của bất kỳ ai — public key là của riêng bạn, bạn tự nhập khi chạy.
+Repo này dùng chung cho mọi người, mọi Muse, mọi máy Windows. Script không chứa sẵn key hay thông tin của bất kỳ ai — public key là của riêng bạn, bạn tự nhập khi chạy.
 
 ## Dùng với agent (Muse, Claude Code, ...)
 
-Muốn agent tự setup hộ bạn: đưa repo này cho agent của bạn — trong repo có file `AGENTS.md` ghi đầy đủ quy trình cho agent (lấy public key của máy ảo ở đâu, đưa lệnh one-line nào cho bạn chạy, thu 3 dòng thông tin máy nào, kiểm tra SSH từ máy ảo ra sao, dùng máy thế nào sau đó). Agent đọc file đó là tự làm được, không cần bạn giải thích lại.
+Muốn agent tự setup hộ bạn: đưa repo này cho agent của bạn — trong repo có file `AGENTS.md` ghi đầy đủ quy trình cho agent (cài Tailscale, lấy public key của máy ảo ở đâu, đưa lệnh one-line nào cho bạn chạy, thu 3 dòng thông tin máy nào, kiểm tra SSH từ máy ảo ra sao, dùng máy thế nào sau đó). Agent đọc file đó là tự làm được, không cần bạn giải thích lại.
 
-## Chuẩn bị: public key của bạn
+## Bước 0 — Tailscale (làm trước tiên, cả máy Windows lẫn Muse đều phải vào cùng một mạng)
 
-Script cần public key SSH của máy ảo Muse của **bạn** (mỗi người một key khác nhau, không dùng chung). Lấy key bằng cách:
+Muse và máy Windows của bạn gặp nhau qua Tailscale (mạng riêng ảo). Cả hai phải đăng nhập CÙNG MỘT tài khoản Tailscale — khác tài khoản là không thấy nhau, SSH sẽ không bao giờ tới được.
 
-- Trên máy ảo Muse: `cat ~/.ssh/id_ed25519.pub` rồi copy cả dòng.
-- Chưa có key: chạy `ssh-keygen -t ed25519` rồi cat file `.pub` như trên.
+1. Trên máy Windows: tải Tailscale tại https://tailscale.com/download (chọn Windows), cài đặt, rồi đăng nhập.
+2. Tài khoản nào? Hỏi Muse của bạn: "Muse của bạn đang dùng tài khoản Tailscale nào?" — Muse tự kiểm tra trên máy ảo của nó và trả lời bạn. Đăng nhập máy Windows bằng đúng tài khoản đó.
+3. Kiểm tra: mở PowerShell trên máy Windows, chạy `tailscale ip -4`. Phải in ra một địa chỉ bắt đầu bằng `100.` (ví dụ `100.77.164.36`). Nếu báo lỗi hoặc không ra địa chỉ, Tailscale chưa chạy hoặc chưa đăng nhập — mở app Tailscale lên xem trạng thái.
+4. Nhờ Muse kiểm tra phía nó: Muse chạy `tailscale status` (hoặc `tailscale ip -4`) trên máy ảo — cả hai máy phải cùng hiện trong một mạng.
 
-Đây là **public** key (chia sẻ được). Không bao giờ dán private key (file không có đuôi `.pub`) vào đâu cả.
+Chưa xong Bước 0 thì đừng chạy các bước dưới — SSH sẽ timeout mà không rõ vì sao.
 
-## Lệnh 1 — Onboard máy mới
+## Bước 1 — Lấy public key SSH của Muse của bạn
 
-Dán 1 dòng này vào PowerShell (trên máy Windows cần onboard), bấm Enter. Nó tự tải script về rồi mở PowerShell quyền Admin để chạy. Lúc hỏi quyền Admin thì bấm Yes bằng đúng tài khoản Windows của bạn. Script sẽ hỏi public key — dán key của bạn vào.
+Script cần public key SSH của máy ảo Muse của **bạn** (mỗi người một key khác nhau, không dùng chung).
+
+**Bạn không tự chạy lệnh này được** — lệnh `cat ~/.ssh/id_ed25519.pub` chỉ chạy được trên máy ảo của Muse, không chạy trên máy Windows của bạn. Làm thế này:
+
+1. Hỏi Muse của bạn: "Cho mình public key SSH của máy ảo."
+2. Muse tự chạy lệnh trên máy ảo của nó và in ra cho bạn một dòng bắt đầu bằng `ssh-ed25519 AAAA...` — copy cả dòng đó.
+3. Nếu Muse báo chưa có key, bảo nó tạo bằng `ssh-keygen -t ed25519` (nhận mặc định, không đặt passphrase) rồi in ra cho bạn.
+
+Đây là **public** key (chia sẻ được). Không bao giờ dán private key (file không có đuôi `.pub`) vào đâu cả. Nếu dòng bạn copy không bắt đầu bằng `ssh-ed25519` (hoặc `ssh-rsa`...) thì đó không phải public key — hỏi lại Muse.
+
+## Bước 2 — Lệnh 1: Onboard máy mới
+
+Dán 1 dòng này vào PowerShell (trên máy Windows cần onboard), bấm Enter. Nó tự tải script về rồi mở PowerShell quyền Admin để chạy.
 
 ```powershell
 irm 'https://raw.githubusercontent.com/Neito112/muse.ai-cli/main/onboard-may-moi.ps1' -OutFile "$env:TEMP\onboard-may-moi.ps1"; Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-NoExit','-ExecutionPolicy','Bypass','-File',"$env:TEMP\onboard-may-moi.ps1"
 ```
 
-Script làm 4 việc: cài OpenSSH Server, bật service sshd, thêm public key máy ảo vào `authorized_keys` (cả file user lẫn file admin), sửa quyền file key. Chạy xong nó in 3 dòng cuối — gửi 3 dòng đó cho Muse (tên máy, tên user, IP tailnet) để Muse kiểm tra SSH từ máy ảo.
+Lưu ý khi chạy:
 
-Muốn khỏi nhập tay mỗi lần: đặt biến môi trường `MUSE_SSH_PUBLIC_KEY` bằng public key của bạn trước khi chạy, hoặc chạy script với tham số `-PublicKey 'ssh-ed25519 AAAA...'`.
+- Lúc Windows hỏi quyền Admin (UAC) thì bấm **Yes bằng đúng tài khoản Windows của bạn** — tài khoản này sẽ là tài khoản Muse dùng để SSH vào.
+- Script sẽ hỏi public key — dán dòng key bạn lấy ở Bước 1 vào (dán đúng 1 dòng, không thừa khoảng trắng hay xuống dòng).
+- `-ExecutionPolicy Bypass` trong lệnh chỉ áp dụng cho lần chạy này, không đổi cài đặt của máy.
+- Muốn khỏi nhập tay mỗi lần: đặt biến môi trường `MUSE_SSH_PUBLIC_KEY` bằng public key của bạn trước khi chạy, hoặc chạy script với tham số `-PublicKey 'ssh-ed25519 AAAA...'`.
+
+Script làm 5 việc: cài OpenSSH Server, bật service sshd, thêm public key máy ảo vào `authorized_keys` (cả file user lẫn file admin), sửa quyền file key, kiểm tra cổng 22. Chạy xong nó in 3 dòng cuối — gửi 3 dòng đó cho Muse (tên máy, tên user, IP tailnet) để Muse kiểm tra SSH từ máy ảo.
+
+### Nếu lệnh trên báo lỗi tải script
+
+`irm` tải từ `raw.githubusercontent.com`. Nếu mạng của bạn chặn hoặc lệnh báo lỗi tải về, dùng 1 trong 2 cách sau (không cần `irm`):
+
+- Cách A — clone repo: `git clone https://github.com/Neito112/muse.ai-cli.git` rồi mở PowerShell quyền Admin, chạy `.\muse.ai-cli\onboard-may-moi.ps1`.
+- Cách B — tải bằng trình duyệt: mở link `https://raw.githubusercontent.com/Neito112/muse.ai-cli/main/onboard-may-moi.ps1` bằng trình duyệt, lưu thành file `onboard-may-moi.ps1`, rồi chuột phải vào file > "Run with PowerShell" (chọn chạy Admin).
+
+(Nếu bạn fork repo này, thay `Neito112/muse.ai-cli` bằng owner/repo của fork trong các link trên.)
+
+## Bước 3 — Gửi 3 dòng cho Muse
+
+Sau khi script chạy xong, nó in 3 dòng cuối:
+
+- Tên máy (ví dụ `NEITO-HOME`)
+- Tên user Windows (ví dụ `Neito`)
+- IP tailnet (ví dụ `100.77.164.36`)
+
+Gửi cả 3 dòng cho Muse của bạn. Muse sẽ thử SSH từ máy ảo sang và báo lại. Đừng tự kết luận là xong khi script chỉ "chạy không lỗi" — phải đợi Muse kiểm tra SSH thành công mới tính là xong.
 
 ## Lệnh 2 — Sửa lỗi đăng nhập SSH bằng key
 
@@ -37,15 +75,39 @@ Dùng khi đã onboard xong mà Muse vẫn báo `Permission denied (publickey)`.
 irm 'https://raw.githubusercontent.com/Neito112/muse.ai-cli/main/fix-ssh-acl.ps1' -OutFile "$env:TEMP\fix-ssh-acl.ps1"; Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-NoExit','-ExecutionPolicy','Bypass','-File',"$env:TEMP\fix-ssh-acl.ps1"
 ```
 
-Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators_authorized_keys` (sshd đọc file này với tài khoản admin), khởi động lại sshd rồi in quyền file ra. Chạy xong gửi output cho Muse kiểm tra lại.
+Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators_authorized_keys` (sshd đọc file này với tài khoản admin), khởi động lại sshd rồi in quyền file ra. Chạy xong gửi output cho Muse kiểm tra lại. (Nếu `irm` lỗi thì dùng cách tải bằng trình duyệt như Bước 2.)
 
 ## Cách hoạt động
 
 - Máy ảo không nhận kết nối vào (tunnel Tailscale chỉ gọi ra), nên mọi kết nối SSH đều đi từ máy ảo ra máy bạn qua Tailscale.
-- Mỗi máy chỉ cần 2 thứ giống nhau: OpenSSH Server đang chạy + public key máy ảo trong `authorized_keys`. Máy mới = chạy lại Lệnh 1.
-- Muốn thu hồi quyền của Muse: xóa key khỏi `authorized_keys`, tắt service OpenSSH, hoặc tắt máy.
+- Mỗi máy chỉ cần 2 thứ giống nhau: OpenSSH Server đang chạy + public key máy ảo trong `authorized_keys`. Máy mới = chạy lại Bước 2.
+- Muốn thu hồi quyền của Muse: xóa key khỏi `authorized_keys` (cả file admin), tắt service OpenSSH, hoặc tắt máy / rời khỏi tailnet.
+
+## Lỗi thường gặp
+
+| Triệu chứng | Nguyên nhân hay gặp nhất | Làm gì |
+|---|---|---|
+| Muse SSH timeout / không tới được máy | Máy Windows và Muse ở 2 tailnet khác nhau (đăng nhập Tailscale khác tài khoản) | Đăng nhập Tailscale trên máy Windows bằng đúng tài khoản Muse dùng (hỏi lại Muse), rồi chạy `tailscale ip -4` kiểm tra |
+| Muse SSH timeout | Tailscale chưa chạy trên máy Windows | Mở app Tailscale, kiểm tra trạng thái Connected; chạy `tailscale status` xem máy có trong mạng không |
+| `Connection refused` cổng 22 | sshd chưa chạy hoặc chưa cài | Mở PowerShell Admin: `Get-Service sshd` phải là Running; chưa có thì chạy lại Bước 2 |
+| `Permission denied (publickey)` | Dán nhầm key (key của máy ảo khác, hoặc key bị thừa khoảng trắng/xuống dòng) | Hỏi lại Muse in đúng public key của máy ảo ĐANG làm việc cho bạn, dán đúng 1 dòng; chạy lại Bước 2 |
+| `Permission denied (publickey)` sau khi key đã đúng | Tài khoản Windows của bạn là admin — sshd đọc file admin, không đọc file user | Chạy Lệnh 2 (fix-ssh-acl.ps1) |
+| `Permission denied (publickey)` vẫn còn | Quyền file key quá mở, sshd từ chối | Chạy Lệnh 2 (nó sửa quyền bằng icacls rồi restart sshd) |
+| Script báo lỗi quyền / UAC | Bấm Yes bằng tài khoản khác, hoặc chạy PowerShell không có quyền Admin | Chạy lại bằng PowerShell "Run as administrator" với đúng tài khoản Windows của bạn |
+| `irm` báo lỗi tải script | Mạng chặn raw.githubusercontent.com | Dùng cách clone repo hoặc tải bằng trình duyệt (xem Bước 2) |
+| Windows Firewall chặn | Firewall chặn cổng 22 vào | Cho phép OpenSSH Server qua firewall (Windows thường tự mở khi cài; kiểm tra trong Windows Defender Firewall > Allow an app) |
+
+## Checklist — xong khi nào?
+
+- [ ] Tailscale đã cài trên máy Windows, đăng nhập đúng tài khoản Muse dùng, `tailscale ip -4` ra địa chỉ `100.x.x.x`.
+- [ ] Đã hỏi Muse lấy public key (dòng bắt đầu bằng `ssh-ed25519`), không tự chạy `cat` trên máy Windows.
+- [ ] Đã chạy Lệnh 1 bằng PowerShell Admin, bấm Yes UAC bằng đúng tài khoản Windows, dán key đúng 1 dòng.
+- [ ] Đã gửi 3 dòng (tên máy, tên user, IP tailnet) cho Muse.
+- [ ] Muse đã thử SSH từ máy ảo và báo thành công (thấy được hostname / chạy được lệnh trên máy bạn).
+- [ ] Nếu `Permission denied (publickey)`: đã chạy Lệnh 2 và gửi output cho Muse kiểm tra lại.
 
 ## Files
 
 - `onboard-may-moi.ps1` — onboard máy mới (cài sshd + thêm key + sửa quyền).
 - `fix-ssh-acl.ps1` — sửa lỗi đăng nhập key (sửa quyền + file admin + restart sshd).
+- `AGENTS.md` — bản hướng dẫn cho agent (Muse) tự làm các bước trên thay bạn.
