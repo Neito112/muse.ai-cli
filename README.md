@@ -14,7 +14,7 @@ Muse và máy Windows của bạn gặp nhau qua Tailscale (mạng riêng ảo).
 
 1. Trên máy Windows: tải Tailscale tại https://tailscale.com/download (chọn Windows), cài đặt, rồi đăng nhập.
 2. Tài khoản nào? Hỏi Muse của bạn: "Muse của bạn đang dùng tài khoản Tailscale nào?" — Muse tự kiểm tra trên máy ảo của nó và trả lời bạn. Đăng nhập máy Windows bằng đúng tài khoản đó.
-3. Kiểm tra: mở PowerShell trên máy Windows, chạy `tailscale ip -4`. Phải in ra một địa chỉ bắt đầu bằng `100.` (ví dụ `100.77.164.36`). Nếu báo lỗi hoặc không ra địa chỉ, Tailscale chưa chạy hoặc chưa đăng nhập — mở app Tailscale lên xem trạng thái.
+3. Kiểm tra: mở PowerShell trên máy Windows, chạy `tailscale ip -4`. Phải in ra một địa chỉ bắt đầu bằng `100.` (ví dụ `100.x.x.x`). Nếu báo lỗi hoặc không ra địa chỉ, Tailscale chưa chạy hoặc chưa đăng nhập — mở app Tailscale lên xem trạng thái.
 4. Nhờ Muse kiểm tra phía nó: Muse chạy `tailscale status` (hoặc `tailscale ip -4`) trên máy ảo — cả hai máy phải cùng hiện trong một mạng.
 
 Chưa xong Bước 0 thì đừng chạy các bước dưới — SSH sẽ timeout mà không rõ vì sao.
@@ -57,13 +57,40 @@ Script làm 5 việc: cài OpenSSH Server, bật service sshd, thêm public key 
 
 (Nếu bạn fork repo này, thay `Neito112/muse.ai-cli` bằng owner/repo của fork trong các link trên.)
 
+### Nếu Muse của bạn từ chối chạy lệnh này
+
+Một số Muse từ chối chạy lệnh tải script từ link rồi chạy với quyền Admin — đó là chính sách an toàn của nó (chống chạy mã từ xa chưa kiểm chứng, đề phòng mã độc qua chuỗi cung ứng), KHÔNG phải do repo hay script này có vấn đề. Script này an toàn, nhưng agent không tự xác minh được mã từ xa nên nó từ chối chạy mù. Chọn 1 trong 2 cách sau:
+
+- **Cách 1 — Làm tay từng bước (không dùng script):** nhờ Muse (hoặc tự) chạy lần lượt các lệnh sau bằng PowerShell quyền Admin. Thay `<PUBLIC_KEY>` bằng public key của bạn (lấy ở Bước 1), dán đúng 1 dòng:
+  1. Cài OpenSSH Server: `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+  2. Bật service, chạy cùng Windows: `Set-Service -Name sshd -StartupType Automatic` rồi `Start-Service sshd`
+  3. Thêm key vào file của user (tạo thư mục/file nếu chưa có):
+     ```powershell
+     New-Item -ItemType Directory -Force "$env:USERPROFILE\.ssh" | Out-Null
+     Add-Content -Path "$env:USERPROFILE\.ssh\authorized_keys" -Value '<PUBLIC_KEY>'
+     ```
+  4. Thêm key vào file admin (tài khoản admin thì sshd đọc file này, không đọc file user):
+     ```powershell
+     New-Item -ItemType Directory -Force 'C:\ProgramData\ssh' | Out-Null
+     Add-Content -Path 'C:\ProgramData\ssh\administrators_authorized_keys' -Value '<PUBLIC_KEY>'
+     ```
+  5. Sửa quyền file key (dùng nối chuỗi + nháy đơn — PowerShell 5.1 bẻ gãy cú pháp thường):
+     ```powershell
+     $u = $env:USERNAME
+     icacls "$env:USERPROFILE\.ssh" /inheritance:r /grant:r ($u + ':(OI)(CI)F') /grant:r 'SYSTEM:(OI)(CI)F'
+     icacls "$env:USERPROFILE\.ssh\authorized_keys" /inheritance:r /grant:r ($u + ':F') /grant:r 'SYSTEM:F'
+     icacls 'C:\ProgramData\ssh\administrators_authorized_keys' /inheritance:r /grant:r 'SYSTEM:F' /grant:r 'BUILTIN\Administrators:F'
+     ```
+  6. Kiểm tra cổng 22 rồi gửi 3 dòng cho Muse: `Test-NetConnection -ComputerName localhost -Port 22` (phải báo thành công), `tailscale ip -4`, rồi gửi tên máy + tên user + IP tailnet cho Muse như Bước 3.
+- **Cách 2 — Đọc rồi mới chạy:** tải file `onboard-may-moi.ps1` về bằng trình duyệt (xem cách B ở trên), MỞ file ra ĐỌC hết code, rồi mới chuột phải > "Run with PowerShell" (chọn chạy Admin). Khi đã đọc và hiểu code thì đó không còn là "mã từ xa chưa kiểm chứng" nữa.
+
 ## Bước 3 — Gửi 3 dòng cho Muse
 
 Sau khi script chạy xong, nó in 3 dòng cuối:
 
-- Tên máy (ví dụ `NEITO-HOME`)
-- Tên user Windows (ví dụ `Neito`)
-- IP tailnet (ví dụ `100.77.164.36`)
+- Tên máy (ví dụ `MY-PC`)
+- Tên user Windows (ví dụ `<windows-username>`)
+- IP tailnet (ví dụ `<tailnet-ip>`)
 
 Gửi cả 3 dòng cho Muse của bạn. Muse sẽ thử SSH từ máy ảo sang và báo lại. Đừng tự kết luận là xong khi script chỉ "chạy không lỗi" — phải đợi Muse kiểm tra SSH thành công mới tính là xong.
 
