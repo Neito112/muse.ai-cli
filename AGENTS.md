@@ -46,9 +46,25 @@ Ask the user for the three lines the script prints:
 - Windows username (e.g. `<windows-username>`)
 - Tailnet IP (e.g. `<tailnet-ip>`)
 
-Save these. They are how you address the machine from now on.
+Save these. They are how you address the machine from now on. Do NOT attempt the first SSH connection yet — Step 4 (Muse app Permissions) must come first.
 
-### Step 4 — Verify SSH from your VM
+### Step 4 — Open SSH permission in the Muse app (mandatory, BEFORE the first SSH attempt)
+
+This is the most common failure on a fresh setup: sshd Running, port 22 listening on all addresses, `Test-NetConnection` to the tailnet IP on port 22 returns True, Tailscale connected and both machines visible — yet SSH is closed immediately, before the handshake. The cause is not the PC or Tailscale: SSH is blocked in the Muse app's Permissions, where the SSH row under Direct network protocols is set to **Deny**, so the tunnel closes the connection before SSH can handshake. Rebooting the PC does not fix this.
+
+Walk the user through it, one action at a time, BEFORE your first SSH attempt:
+
+1. In the Muse app, open **Settings**.
+2. Open **Permissions**.
+3. Open **Manage permissions**.
+4. Open **Direct network protocols**.
+5. Find the **SSH** row and change it from **Deny** to **Ask**.
+6. Confirm with the user that the SSH row now says Ask. Only then move to Step 5.
+7. On the first SSH attempt, the Muse app may show a connection-approval prompt. Tell the user in advance: approve it, then tell you to retry immediately.
+
+If SSH is closed immediately despite sshd and Tailscale both checking out, do not debug the PC further — send the user back to this step and verify the SSH row is Ask, not Deny.
+
+### Step 5 — Verify SSH from your VM
 
 Find out HOW your VM reaches the tailnet first — do not guess.
 
@@ -66,7 +82,7 @@ Find out HOW your VM reaches the tailnet first — do not guess.
 6. The PC's default SSH shell is cmd.exe. Chain commands with `&`, not `;`. For PowerShell, run `powershell -NoProfile -Command "..."`.
 7. If the first connection is refused or times out, ask the user to check Tailscale is running and sshd is up — and re-check Step 0 (same tailnet) before anything else.
 
-### Step 5 — Use the machine
+### Step 6 — Use the machine
 
 Run work on the PC via SSH. Your VM stays the brain; the PC is the hands (its toolchain, its files). Prefer builds/tests on the PC when the work needs its environment. Only the public key ever goes to the PC — never the private key.
 
@@ -113,17 +129,18 @@ irm 'https://raw.githubusercontent.com/Neito112/muse.ai-cli/main/fix-ssh-acl.ps1
 
 (If `irm` fails, use the browser-download fallback from Step 2 with the fix-ssh-acl.ps1 URL.)
 
-Then re-run Step 4. Common causes: PowerShell 5.1 mangled the icacls arguments, or the account is an admin so sshd reads the admin authorized_keys file instead of the user's.
+Then re-run Step 5. Common causes: PowerShell 5.1 mangled the icacls arguments, or the account is an admin so sshd reads the admin authorized_keys file instead of the user's.
 
 ## Common failures
 
 | Symptom | Most likely cause | Fix |
 |---|---|---|
+| sshd Running, port 22 listening, `Test-NetConnection` to `<tailnet-ip>` port 22 True, Tailscale sees both machines, yet SSH closes immediately before handshake | SSH blocked in the Muse app Permissions: SSH row under Direct network protocols is Deny. Rebooting the PC does not fix it | User: Muse app → Settings → Permissions → Manage permissions → Direct network protocols → SSH row Deny → Ask. Then retry; user approves the connection prompt if shown (see Step 4) |
 | SSH times out / no route to host | PC and VM are on different tailnets (different Tailscale accounts) | Re-check Step 0: PC must log into the same Tailscale account your VM uses; verify with `tailscale ip -4` on the PC and `tailscale status` on your VM |
 | SSH times out | Tailscale not running on the PC | Ask the user to open the Tailscale app and confirm Connected; `tailscale status` on the PC should list the machine |
 | `Connection refused` on port 22 | sshd not running / not installed | Ask the user to run `Get-Service sshd` in an admin PowerShell (must be Running); if missing, re-run Step 2 |
 | `Permission denied (publickey)` | Wrong key pasted — a key from a different VM, or extra spaces/line breaks | Print your own public key again (Step 1), confirm it is from THIS VM, and have the user re-run Step 2 with the exact one-line key |
-| `Permission denied (publickey)` with the right key | The Windows account is an admin, so sshd reads `C:\ProgramData\ssh\administrators_authorized_keys`, not the user's file | Give the user the fix one-liner above, then re-run Step 4 |
+| `Permission denied (publickey)` with the right key | The Windows account is an admin, so sshd reads `C:\ProgramData\ssh\administrators_authorized_keys`, not the user's file | Give the user the fix one-liner above, then re-run Step 5 |
 | `Permission denied (publickey)` still | Key file permissions too open, sshd refuses the key | Same fix one-liner (it repairs permissions with icacls and restarts sshd) |
 | Script fails / UAC issue | User clicked Yes with a different account, or PowerShell was not admin | Have the user re-run with "Run as administrator" using their own Windows account |
 | `irm` download fails | Network blocks raw.githubusercontent.com | Use the clone or browser-download fallback in Step 2 |
@@ -139,8 +156,9 @@ To stop the agent reaching a PC: delete the key from `authorized_keys` (and the 
 - [ ] You printed your VM's public key to the user (full one-line key) before giving the one-liner.
 - [ ] User ran Step 2 as Administrator with their own Windows account and pasted the exact key.
 - [ ] You collected the three lines (machine name, Windows username, tailnet IP).
-- [ ] Step 4 SSH check succeeded from your VM (remote `hostname` output, exit 0) — using direct SSH or the proxy route you diagnosed, not a guessed one.
-- [ ] If `Permission denied (publickey)`: fix one-liner run and Step 4 re-verified.
+- [ ] Step 4 done BEFORE the first SSH attempt: user changed the SSH row from Deny to Ask (Settings → Permissions → Manage permissions → Direct network protocols), and approved the connection prompt if one appeared.
+- [ ] Step 5 SSH check succeeded from your VM (remote `hostname` output, exit 0) — using direct SSH or the proxy route you diagnosed, not a guessed one.
+- [ ] If `Permission denied (publickey)`: fix one-liner run and Step 5 re-verified.
 
 ## Core operating law — self-directed work and the verification loop
 

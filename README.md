@@ -8,6 +8,17 @@ Repo này dùng chung cho mọi người, mọi Muse, mọi máy Windows. Script
 
 Muốn agent tự setup hộ bạn: đưa repo này cho agent của bạn — trong repo có file `AGENTS.md` ghi đầy đủ quy trình cho agent (cài Tailscale, lấy public key của máy ảo ở đâu, đưa lệnh one-line nào cho bạn chạy, thu 3 dòng thông tin máy nào, kiểm tra SSH từ máy ảo ra sao, dùng máy thế nào sau đó). Agent đọc file đó là tự làm được, không cần bạn giải thích lại.
 
+## Trình tự cài đặt tuần tự — làm đúng thứ tự, đạt mới sang bước tiếp
+
+1. **Bước 0 — Tailscale:** cả máy Windows lẫn Muse vào cùng một mạng, cùng một tài khoản. Kiểm chứng: `tailscale ip -4` trên máy Windows ra địa chỉ `100.x.x.x`, Muse thấy máy trong `tailscale status`.
+2. **Bước 1 — Public key:** hỏi Muse in public key SSH của máy ảo. Kiểm chứng: dòng bắt đầu bằng `ssh-ed25519`, đúng 1 dòng.
+3. **Bước 2 — Onboard:** chạy Lệnh 1 bằng PowerShell Admin, dán key. Kiểm chứng: script in 3 dòng cuối, sshd Running, cổng 22 Listen.
+4. **Bước 3 — Gửi 3 dòng cho Muse:** tên máy, tên user, IP tailnet.
+5. **Bước 4 — Mở quyền SSH trong app Muse:** đổi dòng SSH từ Deny sang Ask (chi tiết ở Bước 4 dưới đây). **Bước này bắt buộc làm TRƯỚC lần thử SSH đầu tiên** — thiếu nó, mọi thứ khác đều tốt mà SSH vẫn bị đóng ngay.
+6. **Bước 5 — Muse thử SSH:** lần đầu app Muse có thể hiện yêu cầu phê duyệt kết nối, bấm cho phép rồi thử lại. Kiểm chứng đạt: Muse chạy được lệnh trên máy bạn (thấy hostname).
+
+Chưa đạt kiểm chứng của bước nào thì dừng ở bước đó sửa, không nhảy sang bước tiếp.
+
 ## Bước 0 — Tailscale (làm trước tiên, cả máy Windows lẫn Muse đều phải vào cùng một mạng)
 
 Muse và máy Windows của bạn gặp nhau qua Tailscale (mạng riêng ảo). Cả hai phải đăng nhập CÙNG MỘT tài khoản Tailscale — khác tài khoản là không thấy nhau, SSH sẽ không bao giờ tới được.
@@ -92,7 +103,26 @@ Sau khi script chạy xong, nó in 3 dòng cuối:
 - Tên user Windows (ví dụ `<windows-username>`)
 - IP tailnet (ví dụ `<tailnet-ip>`)
 
-Gửi cả 3 dòng cho Muse của bạn. Muse sẽ thử SSH từ máy ảo sang và báo lại. Đừng tự kết luận là xong khi script chỉ "chạy không lỗi" — phải đợi Muse kiểm tra SSH thành công mới tính là xong.
+Gửi cả 3 dòng cho Muse của bạn. **Đừng bảo Muse thử SSH ngay** — làm Bước 4 mở quyền SSH trong app Muse trước, rồi mới sang Bước 5. Đừng tự kết luận là xong khi script chỉ "chạy không lỗi" — phải đợi Muse kiểm tra SSH thành công mới tính là xong.
+
+## Bước 4 — Mở quyền SSH trong app Muse (bắt buộc, làm TRƯỚC lần thử SSH đầu tiên)
+
+Đây là lỗi hay gặp nhất trên máy mới: sshd Running, cổng 22 Listen trên mọi địa chỉ, `Test-NetConnection` tới IP Tailscale cổng 22 báo True, Tailscale đã nối và thấy cả 2 máy — nhưng SSH vẫn bị đóng ngay trước khi bắt tay. Nguyên nhân không nằm ở máy Windows hay Tailscale: SSH đang bị chặn ở phần Permissions của Muse, dòng SSH trong Direct network protocols đang để **Deny**, nên đường hầm từ Muse tới máy bạn đóng kết nối trước khi SSH kịp bắt tay. Khởi động lại máy không sửa được lỗi này.
+
+Cách sửa, làm từng thao tác trong app Muse:
+
+1. Mở app Muse, vào **Settings**.
+2. Chọn **Permissions**.
+3. Chọn **Manage permissions**.
+4. Mở mục **Direct network protocols**.
+5. Tìm dòng **SSH**, đổi từ **Deny** sang **Ask**.
+6. Quay lại chat, bảo Muse thử SSH lại. Khi app Muse hiện thông báo / yêu cầu phê duyệt kết nối tới máy này, bấm **cho phép**, rồi nhắn Muse thử lại ngay.
+
+Kiểm chứng đạt: dòng SSH đã là Ask (không còn Deny). Chưa đổi xong bước này thì đừng thử SSH — thử bao nhiêu lần cũng bị đóng ngay.
+
+## Bước 5 — Muse thử SSH lần đầu
+
+Bảo Muse thử SSH từ máy ảo sang máy bạn. Lần đầu, app Muse có thể hiện yêu cầu phê duyệt kết nối — bấm cho phép, rồi bảo Muse thử lại ngay. Kiểm chứng đạt: Muse chạy được lệnh trên máy bạn và báo thấy hostname. Nếu vẫn bị đóng ngay dù sshd và Tailscale đều tốt, quay lại Bước 4 kiểm tra dòng SSH đã đổi sang Ask chưa.
 
 ## Lệnh 2 — Sửa lỗi đăng nhập SSH bằng key
 
@@ -114,6 +144,7 @@ Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators
 
 | Triệu chứng | Nguyên nhân hay gặp nhất | Làm gì |
 |---|---|---|
+| sshd Running, cổng 22 Listen, `Test-NetConnection` tới `<tailnet-ip>` cổng 22 True, Tailscale thấy cả 2 máy, nhưng SSH bị đóng ngay trước khi bắt tay | SSH bị chặn ở Permissions của Muse: dòng SSH trong Direct network protocols đang để Deny. Khởi động lại máy không sửa được | Trong app Muse: Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask. Rồi bảo Muse thử lại, bấm cho phép khi app hiện yêu cầu phê duyệt kết nối (xem Bước 4) |---|
 | Muse SSH timeout / không tới được máy | Máy Windows và Muse ở 2 tailnet khác nhau (đăng nhập Tailscale khác tài khoản) | Đăng nhập Tailscale trên máy Windows bằng đúng tài khoản Muse dùng (hỏi lại Muse), rồi chạy `tailscale ip -4` kiểm tra |
 | Muse SSH timeout | Tailscale chưa chạy trên máy Windows | Mở app Tailscale, kiểm tra trạng thái Connected; chạy `tailscale status` xem máy có trong mạng không |
 | `Connection refused` cổng 22 | sshd chưa chạy hoặc chưa cài | Mở PowerShell Admin: `Get-Service sshd` phải là Running; chưa có thì chạy lại Bước 2 |
@@ -130,7 +161,8 @@ Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators
 - [ ] Đã hỏi Muse lấy public key (dòng bắt đầu bằng `ssh-ed25519`), không tự chạy `cat` trên máy Windows.
 - [ ] Đã chạy Lệnh 1 bằng PowerShell Admin, bấm Yes UAC bằng đúng tài khoản Windows, dán key đúng 1 dòng.
 - [ ] Đã gửi 3 dòng (tên máy, tên user, IP tailnet) cho Muse.
-- [ ] Muse đã thử SSH từ máy ảo và báo thành công (thấy được hostname / chạy được lệnh trên máy bạn).
+- [ ] Đã mở quyền SSH trong app Muse TRƯỚC lần thử đầu tiên: Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask.
+- [ ] Muse đã thử SSH từ máy ảo và báo thành công (thấy được hostname / chạy được lệnh trên máy bạn); nếu app hiện yêu cầu phê duyệt kết nối thì đã bấm cho phép rồi thử lại.
 - [ ] Nếu `Permission denied (publickey)`: đã chạy Lệnh 2 và gửi output cho Muse kiểm tra lại.
 
 ## Luật vận hành cốt lõi — tự giác làm việc và vòng lặp kiểm chứng
