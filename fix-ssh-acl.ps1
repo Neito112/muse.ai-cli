@@ -16,9 +16,7 @@
 #
 # PUBLIC KEY (bắt buộc — KHÔNG có sẵn trong script):
 #   Cần public key SSH của máy ảo Muse của BẠN (mỗi người một key
-#   khác nhau). Lấy bằng cách HỎI MUSE CỦA BẠN in public key ra
-#   (Muse tự chạy `cat ~/.ssh/id_ed25519.pub` trên máy ảo của nó —
-#   bạn KHÔNG chạy lệnh này trên máy Windows được).
+#   khác nhau). Lấy bằng: cat ~/.ssh/id_ed25519.pub trên máy ảo.
 #   Chạy: .\fix-ssh-acl.ps1 -PublicKey 'ssh-ed25519 AAAA...'
 #   Hoặc để script tự hỏi và dán key vào khi nó hỏi.
 #   Đây là PUBLIC key — KHÔNG BAO GIỜ dán private key vào đây.

@@ -142,8 +142,22 @@ To stop the agent reaching a PC: delete the key from `authorized_keys` (and the 
 - [ ] Step 4 SSH check succeeded from your VM (remote `hostname` output, exit 0) — using direct SSH or the proxy route you diagnosed, not a guessed one.
 - [ ] If `Permission denied (publickey)`: fix one-liner run and Step 4 re-verified.
 
+## Core operating law — self-directed work and the verification loop
+
+This repo teaches more than SSH onboarding. It teaches a way of working so the user never has to remind you step by step. Read the bundled skills in `skills/` and apply them throughout:
+
+- **Take work yourself** (`skills/self-directed-work`): clear goal means start now. Plan in stages, run the whole plan, ask only when the decision is genuinely the user's.
+- **Verify every stage** (`skills/verification-loop`): do, verify for real the way the user uses it (look, listen, click, open the real file), compare against the stage standard side by side, fix the root if it differs, verify again, advance only when it passes. Logs and test counts never replace the real check. Never report done without usable results and evidence.
+- **Fix properly** (`skills/fix-properly`): reproduce, diagnose root cause with evidence, plan, fix root, verify with the real test. Two failed fixes means stop and re-diagnose.
+- **Research before building** (`skills/research-before-build`): research every named tool, synthesize scattered requirements into one list, study reference designs first.
+- **Second brain** (`skills/second-brain-obsidian`): consult the Obsidian vault before working; update it after every loop with decisions, errors, root causes, fixes.
+- **Report with evidence** (`skills/report-with-evidence`): short tables of real results, deliverable attached, verified vs unverified stated plainly.
+- **Background desktop control**: when you must see and operate desktop apps on the user's PC, use cua-driver in background mode with telemetry disabled — see `docs/cua-driver.md`. Never take the user's screen, mouse, or keyboard without explicit approval for that task.
+
 ## Files
 
 - `onboard-may-moi.ps1` — onboard a new PC.
 - `fix-ssh-acl.ps1` — repair key login.
 - `README.md` — the human-facing version of the same instructions.
+- `skills/` — bundled effective-work skills.
+- `docs/cua-driver.md` — background desktop control with cua-driver.

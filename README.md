@@ -133,8 +133,36 @@ Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators
 - [ ] Muse đã thử SSH từ máy ảo và báo thành công (thấy được hostname / chạy được lệnh trên máy bạn).
 - [ ] Nếu `Permission denied (publickey)`: đã chạy Lệnh 2 và gửi output cho Muse kiểm tra lại.
 
+## Luật vận hành cốt lõi — tự giác làm việc và vòng lặp kiểm chứng
+
+Repo này không chỉ dạy cách nối SSH. Nó dạy cách làm việc để người dùng không phải nhắc từng bước:
+
+- **Tự giác nhận việc:** mục tiêu rõ là bắt đầu ngay, tự lập kế hoạch theo chặng, tự làm tới khi xong. Góp ý của người dùng là hướng làm, không phải quyết định cần xác nhận lại. Chỉ hỏi khi đúng việc chỉ người dùng mới quyết được.
+- **Xong đoạn nào kiểm chứng đoạn đó:** mỗi chặng có chuẩn mục tiêu "dùng được thật". Chưa đạt chuẩn thì chưa sang chặng tiếp, chưa đưa vào dùng.
+- **Vòng lặp kiểm chứng:** làm → kiểm chứng thật đúng cách người dùng dùng (nhìn bằng mắt, nghe bằng tai, bấm thật, mở file thật) → so với chuẩn, liệt kê khác biệt cụ thể → lệch thì sửa đúng gốc → kiểm lại → đạt mới sang bước tiếp.
+- **Không báo xong bằng log:** test nội bộ, đếm dòng, grep không thay được kiểm chứng thật. Chỉ báo khi có kết quả dùng được kèm bằng chứng, trình file thật mở được ngay.
+- **Tự cập nhật bộ não thứ hai** sau mỗi vòng: quyết định, lỗi, gốc lỗi, cách sửa — để lần sau tra cứu thay vì dò lại từ đầu và người dùng không phải nhắc lại.
+
+Chi tiết từng skill nằm trong thư mục `skills/`:
+
+| Skill | Nội dung |
+|---|---|
+| `skills/self-directed-work` | Tự giác nhận việc, kế hoạch theo chặng, làm tới khi xong |
+| `skills/verification-loop` | Vòng lặp kiểm chứng thật, so chuẩn, sửa gốc, kiểm lại |
+| `skills/fix-properly` | Tái hiện, chẩn đoán gốc, sửa gốc, kiểm chứng thật |
+| `skills/research-before-build` | Nghiên cứu trước khi dựng, gom yêu cầu thành một danh sách |
+| `skills/remote-ssh-work` | Làm việc qua SSH trên máy có môi trường |
+| `skills/second-brain-obsidian` | Bộ não thứ hai Obsidian, tra trước khi làm, cập nhật sau khi xong |
+| `skills/report-with-evidence` | Báo cáo kết quả thật kèm bằng chứng |
+
+## Điều khiển giao diện ở nền — cua-driver
+
+Khi agent cần nhìn màn hình và thao tác ứng dụng desktop trên máy của bạn, dùng cua-driver chạy nền, không chiếm màn hình, telemetry tắt. Hướng dẫn cài đặt, cấu hình, kiểm chứng và giới hạn (không có API giữ phím) nằm ở `docs/cua-driver.md`.
+
 ## Files
 
 - `onboard-may-moi.ps1` — onboard máy mới (cài sshd + thêm key + sửa quyền).
 - `fix-ssh-acl.ps1` — sửa lỗi đăng nhập key (sửa quyền + file admin + restart sshd).
 - `AGENTS.md` — bản hướng dẫn cho agent (Muse) tự làm các bước trên thay bạn.
+- `skills/` — bộ skill cách làm việc hiệu quả.
+- `docs/cua-driver.md` — điều khiển giao diện ở nền bằng cua-driver.
