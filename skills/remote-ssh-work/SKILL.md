@@ -5,6 +5,12 @@
 - Find the machine that already has the toolchain and work there over SSH. Use the same onboarding on every machine (see this repo's README and AGENTS.md).
 - Generalize fixes so they apply to any machine; record a machine-specific value only where the fix needs it.
 
+## Check state first, then branch
+- Before installing anything, check: Tailscale connected (`tailscale ip -4` on the PC, `tailscale status` on your VM), OpenSSH Server Installed, sshd Running/Automatic, port 22 listening, your public key present in the authorized_keys file sshd reads, and the decisive test — SSH from your VM runs `hostname` with exit 0.
+- Never connected / any check fails: full setup in order, fixing only the failed items; do not reinstall items that already pass.
+- Already installed and SSH connects: skip installation entirely — no onboard script, no reinstall, no key replacement, no sshd restart. Only set up skills and the operating law, record the machine's three lines, confirm a real command runs, then work.
+- Mixed state: repair only the failed item, re-run the SSH test, then continue as already-connected. Never redo the whole installation for one failed item, and never break a working connection.
+
 ## Onboard the same way every time
 - OpenSSH Server running on the machine plus your VM's public key in its authorized_keys. Ask for the user's own VM public key at runtime; never hardcode a key.
 - Pass the identity file explicitly with every SSH command; never rely on default key lookup (your shell may look in a different home than where the key lives).

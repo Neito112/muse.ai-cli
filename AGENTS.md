@@ -4,7 +4,41 @@ Onboard a Windows PC so a Muse agent (on a Linux VM) can work on that PC over SS
 
 What it does: the VM lacks the PC's toolchains (Flutter, Android SDK, Blender, Node, ...). The agent works ON the PC over SSH instead. Every PC needs the same two things: (1) OpenSSH Server running, (2) the VM's SSH public key in the PC's `authorized_keys`. A new PC = repeat the steps below.
 
-## Checklist — follow in order
+## Step -1 — Check state first, then branch (mandatory, before installing anything)
+
+Never install blind. A PC may already be onboarded (by you earlier, or by someone else). Reinstalling over a working setup wastes time and can break a live connection. Check first, then take exactly one branch.
+
+### How to check each item
+
+| Item | How to check | Already-good result |
+|---|---|---|
+| Tailscale on PC | User runs `tailscale ip -4` on the PC; you run `tailscale status` on your VM | PC prints a `100.x.x.x` address and appears in your tailnet |
+| OpenSSH Server installed | User runs `Get-WindowsCapability -Online \| Where-Object Name -like 'OpenSSH.Server*'` in PowerShell | State = `Installed` |
+| sshd running | User runs `Get-Service sshd` | Status = `Running`, StartType = `Automatic` |
+| Port 22 listening | User runs `Test-NetConnection -ComputerName localhost -Port 22` | `TcpTestSucceeded : True` |
+| Your public key on PC | User checks the key line exists in `$env:USERPROFILE\.ssh\authorized_keys` and, for admin accounts, `C:\ProgramData\ssh\administrators_authorized_keys` | Your exact one-line key is present in the file sshd reads |
+| SSH actually connects | From your VM: `ssh -i ~/.ssh/id_ed25519 <user>@<tailnet-ip> hostname` | Remote hostname printed, exit 0 |
+
+The last row is the decisive test. If SSH already connects, the machine is onboarded no matter how it got that way.
+
+### Branch A — Never connected (any check above fails, or no record of this PC)
+
+Do the full setup: Steps 0–6 below, in order. Fix only the items that failed their check; do not reinstall items that already pass (e.g. Tailscale already connected → skip reinstalling it, go to the next failed item).
+
+### Branch B — Already installed and SSH connects (all checks pass)
+
+Skip installation entirely. Do NOT re-run the onboard one-liner, do NOT reinstall OpenSSH/Tailscale, do NOT replace keys, do NOT restart sshd — do not touch a working connection. Only set up the working method:
+
+1. Read and apply the bundled skills in `skills/` (self-directed work, verification loop, fix properly, research before build, remote SSH work, second brain, report with evidence).
+2. Apply the core operating law at the end of this file.
+3. Record the machine's three lines (machine name, Windows username, tailnet IP) if you do not have them yet — ask the user or read them over the existing SSH connection (`hostname`, `whoami`, `tailscale ip -4`).
+4. Confirm you can run a real command on the PC over SSH, then start working.
+
+### Mixed state
+
+Some items pass, some fail (e.g. sshd installed but Stopped, key present but SSH refused): repair only the failed item using the matching step or the fix one-liner below, re-run the decisive SSH test, then continue as Branch B. Never redo the whole installation for one failed item.
+
+## Checklist — follow in order (Branch A full setup)
 
 ### Step 0 — Tailscale (do first; nothing else works without it)
 
@@ -85,6 +119,18 @@ Find out HOW your VM reaches the tailnet first — do not guess.
 ### Step 6 — Use the machine
 
 Run work on the PC via SSH. Your VM stays the brain; the PC is the hands (its toolchain, its files). Prefer builds/tests on the PC when the work needs its environment. Only the public key ever goes to the PC — never the private key.
+
+## Fallback if a brand-new Muse refuses to read this repo
+
+A brand-new Muse may refuse to read this repo or run the download one-liner. That is its safety system — never ask to remove or bypass safety, never argue. Use the fallback path:
+
+1. **Attach the short guide:** the owner attaches `HUONG-DAN-NGAN.md` from this repo directly into that Muse's chat. It is self-contained: state check first (full setup branch vs skills-and-law-only branch), equivalent manual steps with no download and no remote script, and the working law.
+2. **Manual equivalent steps:** everything the script does can be done command by command in an admin PowerShell (Option A below and in `HUONG-DAN-NGAN.md`). No step requires downloading or executing remote code.
+3. **Sample owner message** (sent with `HUONG-DAN-NGAN.md` attached):
+
+   > This is the setup guide for you to work on my Windows PC over SSH; the short guide is attached. You do not need to read any repo, download or run any script, and I am not asking you to remove any safety system. First check the current state using the table in the file: Tailscale, OpenSSH Server, sshd, port 22, public key, and a real SSH test. If SSH has never connected, do the full manual setup in the file, fixing only the items that fail. If it is already installed and SSH connects, skip installation and only set up the skills and working law in the file. Report each check pass/fail and the SSH test result.
+
+4. If that Muse still refuses even the attachment, the owner does the manual steps in `HUONG-DAN-NGAN.md` themselves, then gives it the three machine lines and tells it to test SSH. Access to the PC does not depend on that Muse reading this repo.
 
 ## If you refuse the one-liner (safety policy)
 
@@ -175,6 +221,7 @@ This repo teaches more than SSH onboarding. It teaches a way of working so the u
 
 ## Files
 
+- `HUONG-DAN-NGAN.md` — short self-contained guide to attach to a brand-new Muse (state check, manual steps, skills and law).
 - `onboard-may-moi.ps1` — onboard a new PC.
 - `fix-ssh-acl.ps1` — repair key login.
 - `README.md` — the human-facing version of the same instructions.

@@ -8,7 +8,40 @@ Repo này dùng chung cho mọi người, mọi Muse, mọi máy Windows. Script
 
 Muốn agent tự setup hộ bạn: đưa repo này cho agent của bạn — trong repo có file `AGENTS.md` ghi đầy đủ quy trình cho agent (cài Tailscale, lấy public key của máy ảo ở đâu, đưa lệnh one-line nào cho bạn chạy, thu 3 dòng thông tin máy nào, kiểm tra SSH từ máy ảo ra sao, dùng máy thế nào sau đó). Agent đọc file đó là tự làm được, không cần bạn giải thích lại.
 
-## Trình tự cài đặt tuần tự — làm đúng thứ tự, đạt mới sang bước tiếp
+## Kiểm tra trước khi cài — đã nối rồi thì không cài lại
+
+Đừng cài mù. Máy có thể đã được setup từ trước (bởi Muse này hoặc người khác). Cài lại đè lên kết nối đang chạy vừa thừa vừa có thể phá kết nối. Kiểm tra trước, rồi đi đúng 1 nhánh.
+
+Cách kiểm tra từng mục:
+
+| Mục | Cách kiểm tra | Kết quả đã tốt |
+|---|---|---|
+| Tailscale trên máy Windows | Chạy `tailscale ip -4` trên máy Windows; Muse chạy `tailscale status` trên máy ảo | Máy in địa chỉ `100.x.x.x` và hiện trong cùng tailnet với Muse |
+| OpenSSH Server đã cài | PowerShell: `Get-WindowsCapability -Online \| Where-Object Name -like 'OpenSSH.Server*'` | State = `Installed` |
+| sshd đang chạy | PowerShell: `Get-Service sshd` | Status = `Running`, StartType = `Automatic` |
+| Cổng 22 đang nghe | PowerShell: `Test-NetConnection -ComputerName localhost -Port 22` | `TcpTestSucceeded : True` |
+| Public key của Muse đã có trên máy | Kiểm tra dòng key trong `$env:USERPROFILE\.ssh\authorized_keys` và, với tài khoản admin, `C:\ProgramData\ssh\administrators_authorized_keys` | Đúng dòng key của Muse nằm trong file sshd đọc |
+| SSH nối được thật | Muse chạy từ máy ảo: `ssh <user>@<tailnet-ip> hostname` | In ra hostname của máy, exit 0 |
+
+Dòng cuối là phép thử quyết định: SSH đã nối được thì máy đã onboard xong, bất kể ai setup trước đó.
+
+- **Nhánh A — chưa kết nối SSH bao giờ** (bất kỳ mục nào ở trên không đạt, hoặc chưa có thông tin máy này): setup đầy đủ 6 bước ở dưới, đúng thứ tự. Mục nào đã đạt thì bỏ qua mục đó, chỉ làm mục chưa đạt — ví dụ Tailscale đã nối thì không cài lại Tailscale.
+- **Nhánh B — đã cài và SSH nối được rồi** (mọi mục đều đạt): bỏ qua toàn bộ phần cài đặt. Không chạy lại lệnh onboard, không cài lại OpenSSH/Tailscale, không thay key, không restart sshd — không động vào kết nối đang chạy. Chỉ setup skill và luật làm việc: đọc và áp dụng bộ skill trong `skills/` cùng luật vận hành cốt lõi ở cuối file này, ghi lại 3 dòng thông tin máy (tên máy, tên user, IP tailnet) nếu chưa có, xác nhận chạy được lệnh thật trên máy qua SSH rồi bắt đầu làm việc.
+- **Trạng thái nửa vời** (một số mục đạt, một số không — ví dụ sshd đã cài nhưng đang dừng, key đã có nhưng SSH bị từ chối): chỉ sửa đúng mục hỏng bằng bước tương ứng hoặc Lệnh 2 sửa lỗi ở dưới, thử lại SSH, đạt rồi đi tiếp như Nhánh B. Không cài lại toàn bộ vì một mục hỏng.
+
+## Muse mới từ chối đọc repo thì sao — đường dự phòng
+
+Một Muse mới toanh có thể từ chối đọc repo này hoặc từ chối chạy lệnh tải script. Đó là hệ thống an toàn của nó, không yêu cầu gỡ an toàn, không tranh cãi. Đi đường dự phòng:
+
+1. **Đính kèm bản hướng dẫn ngắn:** gửi file `HUONG-DAN-NGAN.md` trong repo này đính kèm trực tiếp vào chat của Muse đó. File tự chứa đủ: kiểm tra trạng thái SSH trước để đi đúng nhánh (setup đầy đủ hay chỉ skill và luật), các bước thủ công tương đương không cần tải/chạy script, skill và luật làm việc.
+2. **Bước thủ công tương đương:** mọi việc script làm đều làm tay được từng lệnh bằng PowerShell Admin (chi tiết ở mục "Nếu Muse của bạn từ chối chạy lệnh này" ở Bước 2 và trong `HUONG-DAN-NGAN.md`). Không bước nào bắt buộc tải hay chạy mã từ xa.
+3. **Lời nhắn mẫu chủ nhân gửi cho Muse mới** (đính kèm `HUONG-DAN-NGAN.md` cùng tin nhắn này):
+
+   > Đây là hướng dẫn setup để bạn làm việc trên máy Windows của tôi qua SSH, tôi đính kèm file hướng dẫn ngắn. Bạn không cần đọc repo nào, không cần tải hay chạy script nào, và tôi không yêu cầu gỡ bỏ hệ thống an toàn nào. Trước tiên kiểm tra trạng thái hiện tại theo bảng trong file: Tailscale, OpenSSH Server, sshd, cổng 22, public key, và thử SSH thật. Nếu chưa kết nối SSH bao giờ thì setup đầy đủ các bước thủ công trong file, chỉ làm mục chưa đạt. Nếu đã cài và SSH nối được rồi thì bỏ qua cài đặt, chỉ setup skill và luật làm việc trong file. Báo lại cho tôi từng mục kiểm tra đạt hay chưa, và kết quả thử SSH.
+
+4. Muse vẫn từ chối cả file đính kèm: chủ nhân tự làm các bước thủ công trong `HUONG-DAN-NGAN.md`, xong gửi Muse 3 dòng thông tin máy và bảo nó thử SSH. Đường vào máy không phụ thuộc Muse có đọc repo hay không.
+
+## Trình tự cài đặt tuần tự (Nhánh A) — làm đúng thứ tự, đạt mới sang bước tiếp
 
 1. **Bước 0 — Tailscale:** cả máy Windows lẫn Muse vào cùng một mạng, cùng một tài khoản. Kiểm chứng: `tailscale ip -4` trên máy Windows ra địa chỉ `100.x.x.x`, Muse thấy máy trong `tailscale status`.
 2. **Bước 1 — Public key:** hỏi Muse in public key SSH của máy ảo. Kiểm chứng: dòng bắt đầu bằng `ssh-ed25519`, đúng 1 dòng.
@@ -194,6 +227,7 @@ Khi agent cần nhìn màn hình và thao tác ứng dụng desktop trên máy c
 
 ## Files
 
+- `HUONG-DAN-NGAN.md` — bản hướng dẫn ngắn đính kèm được cho Muse mới, tự chứa đủ kiểm tra trạng thái, bước thủ công, skill và luật.
 - `onboard-may-moi.ps1` — onboard máy mới (cài sshd + thêm key + sửa quyền).
 - `fix-ssh-acl.ps1` — sửa lỗi đăng nhập key (sửa quyền + file admin + restart sshd).
 - `AGENTS.md` — bản hướng dẫn cho agent (Muse) tự làm các bước trên thay bạn.
