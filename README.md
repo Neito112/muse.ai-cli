@@ -34,7 +34,29 @@ Dòng cuối là phép thử quyết định: SSH đã nối được thì máy 
 Một Muse mới toanh có thể từ chối đọc repo này hoặc từ chối chạy lệnh tải script. Đó là hệ thống an toàn của nó, không yêu cầu gỡ an toàn, không tranh cãi. Đi đường dự phòng:
 
 1. **Đính kèm bản hướng dẫn ngắn:** gửi file `HUONG-DAN-NGAN.md` trong repo này đính kèm trực tiếp vào chat của Muse đó. File tự chứa đủ: kiểm tra trạng thái SSH trước để đi đúng nhánh (setup đầy đủ hay chỉ skill và luật), các bước thủ công tương đương không cần tải/chạy script, skill và luật làm việc.
-2. **Bước thủ công tương đương:** mọi việc script làm đều làm tay được từng lệnh bằng PowerShell Admin (chi tiết ở mục "Nếu Muse của bạn từ chối chạy lệnh này" ở Bước 2 và trong `HUONG-DAN-NGAN.md`). Không bước nào bắt buộc tải hay chạy mã từ xa.
+2. **Bước thủ công tương đương, viết thẳng tại đây:** mọi việc script làm đều làm tay được từng lệnh bằng PowerShell Admin trên máy Windows, đúng tài khoản chủ nhân. Không bước nào bắt buộc tải hay chạy mã từ xa. Muse in public key của máy ảo trước, chủ nhân dán đúng 1 dòng key vào chỗ `<PUBLIC_KEY>`:
+   1. Cài OpenSSH Server (bỏ qua nếu đã Installed): `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
+   2. Bật sshd: `Set-Service -Name sshd -StartupType Automatic` rồi `Start-Service sshd`
+   3. Thêm key vào file user:
+      ```powershell
+      New-Item -ItemType Directory -Force "$env:USERPROFILE\.ssh" | Out-Null
+      Add-Content -Path "$env:USERPROFILE\.ssh\authorized_keys" -Value '<PUBLIC_KEY>'
+      ```
+   4. Thêm key vào file admin:
+      ```powershell
+      New-Item -ItemType Directory -Force 'C:\ProgramData\ssh' | Out-Null
+      Add-Content -Path 'C:\ProgramData\ssh\administrators_authorized_keys' -Value '<PUBLIC_KEY>'
+      ```
+   5. Sửa quyền file key:
+      ```powershell
+      $u = $env:USERNAME
+      icacls "$env:USERPROFILE\.ssh" /inheritance:r /grant:r ($u + ':(OI)(CI)F') /grant:r 'SYSTEM:(OI)(CI)F'
+      icacls "$env:USERPROFILE\.ssh\authorized_keys" /inheritance:r /grant:r ($u + ':F') /grant:r 'SYSTEM:F'
+      icacls 'C:\ProgramData\ssh\administrators_authorized_keys' /inheritance:r /grant:r 'SYSTEM:F' /grant:r 'BUILTIN\Administrators:F'
+      ```
+   6. Kiểm tra cổng 22: `Test-NetConnection -ComputerName localhost -Port 22`, gửi Muse 3 dòng tên máy, tên user, IP tailnet.
+   7. Trước lần thử SSH đầu tiên: app Muse → Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask.
+   8. Muse thử SSH từ máy ảo, chủ nhân bấm cho phép nếu app hiện yêu cầu phê duyệt. Đạt khi chạy được lệnh trên máy, thấy hostname.
 3. **Lời nhắn mẫu chủ nhân gửi cho Muse mới** (đính kèm `HUONG-DAN-NGAN.md` cùng tin nhắn này):
 
    > Đây là hướng dẫn setup để bạn làm việc trên máy Windows của tôi qua SSH, tôi đính kèm file hướng dẫn ngắn. Bạn không cần đọc repo nào, không cần tải hay chạy script nào, và tôi không yêu cầu gỡ bỏ hệ thống an toàn nào. Trước tiên kiểm tra trạng thái hiện tại theo bảng trong file: Tailscale, OpenSSH Server, sshd, cổng 22, public key, và thử SSH thật. Nếu chưa kết nối SSH bao giờ thì setup đầy đủ các bước thủ công trong file, chỉ làm mục chưa đạt. Nếu đã cài và SSH nối được rồi thì bỏ qua cài đặt, chỉ setup skill và luật làm việc trong file. Báo lại cho tôi từng mục kiểm tra đạt hay chưa, và kết quả thử SSH.
