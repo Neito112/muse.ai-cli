@@ -250,3 +250,5 @@ The bundled skills are suggestions, not an operating law and not a personality o
 - Delete only temporary files you are certain you created. Never delete the owner's data, models, or files on your own; ask when unsure.
 - Check free disk space before heavy work.
 - Report briefly what you created, cleaned, and kept, and where.
+
+Before creating files on the PC, ask the owner where to put the working folder. Keep all machine/system command files and files you create in that one folder, with project/task/temp/backup subfolders when needed. Record the chosen location for later sessions; do not choose a location yourself and scatter files.

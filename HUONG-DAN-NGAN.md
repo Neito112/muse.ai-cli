@@ -63,3 +63,5 @@ Chủ nhân chạy từng lệnh bằng PowerShell quyền Admin trên máy Wind
 ## Gom gọn và dọn dữ liệu qua SSH
 
 File dự án để đúng thư mục dự án, không rải Desktop/Downloads/gốc ổ/thư mục người dùng. File tạm để trong thư mục tạm của dự án và tự dọn sau mỗi vòng. Phân biệt dự án/tạm/backup. Chỉ xóa file tạm chắc chắn do mình tạo; không tự xóa dữ liệu/model/file của chủ, không chắc thì hỏi. Kiểm dung lượng trước việc nặng. Báo đã tạo, đã dọn, còn giữ gì ở đâu.
+
+Trước khi tạo file trên PC, hỏi chủ muốn đặt thư mục làm việc ở đâu. Mọi file lệnh hệ thống và file Muse tạo gom vào một thư mục duy nhất đó, chia con theo dự án/việc/tạm/backup khi cần. Ghi lại vị trí đã chọn.

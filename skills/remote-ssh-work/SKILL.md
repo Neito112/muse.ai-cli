@@ -34,3 +34,5 @@
 - Distinguish project, temporary, and backup data; know where your files are.
 - Delete only temp files you are certain you created. Never delete owner data, models, or files without asking.
 - Check free disk space before heavy work. Report created, cleaned, and kept files with locations.
+
+Before creating files on the PC, ask the owner where to put the working folder. Keep all machine/system command files and files you create in that one folder, with project/task/temp/backup subfolders when needed. Record the chosen location for later sessions.

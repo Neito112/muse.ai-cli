@@ -256,3 +256,5 @@ cua-driver là phần bắt buộc của onboard: kiểm tra trước, thiếu t
 - Chỉ xóa file tạm chắc chắn do mình tạo. Không tự xóa dữ liệu, model hay file của chủ; không chắc thì hỏi chủ.
 - Trước việc nặng, kiểm dung lượng trống.
 - Báo ngắn: đã tạo gì, đã dọn gì, còn giữ gì, ở đâu.
+
+Trước khi tạo file trên PC, hỏi chủ muốn đặt thư mục làm việc ở đâu. Mọi file lệnh hệ thống và file Muse tạo gom vào một thư mục duy nhất đó; chia con theo dự án/việc/tạm/backup khi cần. Ghi lại vị trí chủ đã chọn để dùng tiếp, không tự chọn rồi rải file.
