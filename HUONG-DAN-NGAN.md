@@ -59,3 +59,7 @@ Chủ nhân chạy từng lệnh bằng PowerShell quyền Admin trên máy Wind
 - Các gợi ý như lập kế hoạch, kiểm kết quả bằng cách dùng thật, chẩn đoán lỗi, nghiên cứu trước khi dựng, ghi chú hay báo cáo kèm bằng chứng chỉ dùng khi hợp với nhu cầu của chủ; chỉnh theo chủ thay vì áp nguyên mẫu.
 - Việc ngoài phạm vi chủ đã cho phép, chi tiền, gửi tin thay mặt hoặc xóa dữ liệu vẫn cần chủ quyết theo quy tắc an toàn hiện có của Muse.
 - Giới hạn an toàn thật thì nói thẳng điểm chặn và đề xuất đường hợp lệ khác, không yêu cầu gỡ an toàn.
+
+## Gom gọn và dọn dữ liệu qua SSH
+
+File dự án để đúng thư mục dự án, không rải Desktop/Downloads/gốc ổ/thư mục người dùng. File tạm để trong thư mục tạm của dự án và tự dọn sau mỗi vòng. Phân biệt dự án/tạm/backup. Chỉ xóa file tạm chắc chắn do mình tạo; không tự xóa dữ liệu/model/file của chủ, không chắc thì hỏi. Kiểm dung lượng trước việc nặng. Báo đã tạo, đã dọn, còn giữ gì ở đâu.

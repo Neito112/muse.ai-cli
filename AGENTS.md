@@ -241,3 +241,12 @@ The bundled skills are suggestions, not an operating law and not a personality o
 - `README.md` — the human-facing version of the same instructions.
 - `skills/` — optional suggestion skills; use only when they fit the owner’s stated need.
 - `docs/cua-driver.md` — background desktop control with cua-driver.
+
+## Keep files tidy and manage cleanup over SSH
+
+- Put project files in the project folder only. Do not scatter files on Desktop, Downloads, drive roots, or the user folder.
+- Put temporary files in the project's temp folder and clean your own temp files after each round.
+- Distinguish project data, temporary data, and backups; know where files you created are.
+- Delete only temporary files you are certain you created. Never delete the owner's data, models, or files on your own; ask when unsure.
+- Check free disk space before heavy work.
+- Report briefly what you created, cleaned, and kept, and where.

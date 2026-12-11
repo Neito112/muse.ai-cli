@@ -27,3 +27,10 @@
 - Test on the machine that has the environment; say plainly which checks passed.
 - If a machine is asleep or offline, say so and stop there. Never claim work is done on a machine you could not reach.
 - Check CPU, RAM, disk, and heavy jobs already running before starting heavy work. Never stack heavy jobs.
+
+## Keep files tidy and manage cleanup
+- Project files stay in the project folder; never scatter them on Desktop, Downloads, drive roots, or the user folder.
+- Temporary files go in the project's temp folder; clean your own temp files after each round.
+- Distinguish project, temporary, and backup data; know where your files are.
+- Delete only temp files you are certain you created. Never delete owner data, models, or files without asking.
+- Check free disk space before heavy work. Report created, cleaned, and kept files with locations.

@@ -247,3 +247,12 @@ cua-driver là phần bắt buộc của onboard: kiểm tra trước, thiếu t
 - `AGENTS.md` — bản hướng dẫn cho agent (Muse) tự làm các bước trên thay bạn.
 - `skills/` — gợi ý tùy chọn, chỉ dùng khi hợp nhu cầu của chủ.
 - `docs/cua-driver.md` — điều khiển giao diện ở nền bằng cua-driver.
+
+## Gom gọn và dọn dữ liệu qua SSH
+
+- File dự án để trong đúng thư mục dự án. Không rải ở Desktop, Downloads, gốc ổ hay thư mục người dùng.
+- File tạm để trong thư mục tạm của dự án, tự dọn sau mỗi vòng.
+- Phân biệt dữ liệu dự án, tạm và backup; biết file mình tạo ở đâu.
+- Chỉ xóa file tạm chắc chắn do mình tạo. Không tự xóa dữ liệu, model hay file của chủ; không chắc thì hỏi chủ.
+- Trước việc nặng, kiểm dung lượng trống.
+- Báo ngắn: đã tạo gì, đã dọn gì, còn giữ gì, ở đâu.
