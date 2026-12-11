@@ -10,6 +10,27 @@ Giữ nguyên muse cli này. Repo không yêu cầu Muse của chủ khác thay 
 
 Muốn agent tự setup hộ bạn: đưa repo này cho agent của bạn — trong repo có file `AGENTS.md` ghi đầy đủ quy trình cho agent (cài Tailscale, lấy public key của máy ảo ở đâu, đưa lệnh one-line nào cho bạn chạy, thu 3 dòng thông tin máy nào, kiểm tra SSH từ máy ảo ra sao, dùng máy thế nào sau đó). Agent đọc file đó là tự làm được, không cần bạn giải thích lại.
 
+## Bật SSH trong phần cài đặt Muse — người dùng tự làm trước lần thử đầu tiên
+
+Muse không tự bật quyền này thay bạn được. Trước khi bảo Muse thử SSH lần đầu, bạn tự mở cài đặt Muse và đổi quyền SSH từ **Deny** sang **Ask**. Nếu bỏ qua, máy Windows và Tailscale có thể đều tốt nhưng kết nối SSH vẫn bị đóng ngay.
+
+Bấm lần lượt đúng thứ tự này:
+
+1. Mở **Muse** trên web hoặc trong app Muse đang dùng.
+2. Mở **Settings** (Cài đặt).
+3. Chọn **Permissions** (Quyền).
+4. Nếu màn hình hiện mục **Manage permissions** (Quản lí quyền), bấm vào mục đó. Nếu không thấy mục này, đi tiếp bước 5.
+5. Mở **Direct network protocols** (Giao thức mạng trực tiếp).
+6. Tìm dòng **SSH**.
+7. Ở dòng **SSH**, đổi lựa chọn từ **Deny** (Chặn) sang **Ask** (Hỏi trước khi kết nối).
+8. Quay lại màn hình đó kiểm tra lại: dòng **SSH** phải đang hiện **Ask**, không còn là **Deny**.
+9. Quay lại chat và bảo Muse thử SSH. Khi Muse hiện yêu cầu phê duyệt kết nối tới máy của bạn, kiểm tra đúng máy đích rồi bấm cho phép.
+10. Bảo Muse thử lại ngay sau khi bạn cho phép. Đạt khi Muse chạy được lệnh trên máy Windows và báo thấy hostname.
+
+Đường đi ngắn gọn: **Settings → Permissions → Manage permissions (nếu có) → Direct network protocols → SSH → Ask**.
+
+Lưu ý: **Ask** nghĩa là mỗi kết nối SSH sẽ hỏi bạn phê duyệt, không phải mở SSH không kiểm soát. Nếu dòng SSH vẫn là **Deny**, đừng thử đi thử lại và đừng khởi động lại máy để sửa lỗi này; quay lại đúng các bước trên và đổi sang **Ask** trước.
+
 ## Kiểm tra trước khi cài — đã nối rồi thì không cài lại
 
 Đừng cài mù. Máy có thể đã được setup từ trước (bởi Muse này hoặc người khác). Cài lại đè lên kết nối đang chạy vừa thừa vừa có thể phá kết nối. Kiểm tra trước, rồi đi đúng 1 nhánh.
@@ -177,7 +198,7 @@ Cách sửa, làm từng thao tác trong app Muse:
 5. Tìm dòng **SSH**, đổi từ **Deny** sang **Ask**.
 6. Quay lại chat, bảo Muse thử SSH lại. Khi app Muse hiện thông báo / yêu cầu phê duyệt kết nối tới máy này, bấm **cho phép**, rồi nhắn Muse thử lại ngay.
 
-Kiểm chứng đạt: dòng SSH đã là Ask (không còn Deny). Chưa đổi xong bước này thì đừng thử SSH — thử bao nhiêu lần cũng bị đóng ngay.
+Kiểm chứng đạt: mở lại **Settings → Permissions → Manage permissions (nếu có) → Direct network protocols** và nhìn thấy dòng **SSH** đang là **Ask**, không còn là **Deny**. Sau đó bảo Muse thử SSH; khi yêu cầu phê duyệt hiện lên, kiểm tra đúng máy đích rồi bấm cho phép và bảo Muse thử lại. Đạt cuối cùng khi Muse chạy được lệnh trên máy Windows và báo thấy hostname. Chưa đổi xong bước này thì đừng thử SSH — thử bao nhiêu lần cũng bị đóng ngay.
 
 ## Bước 5 — Muse thử SSH lần đầu
 
