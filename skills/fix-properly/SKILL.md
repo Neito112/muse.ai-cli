@@ -1,5 +1,7 @@
 # Fix Properly, Don't Patch
 
+> Optional suggestion only. Do not change your speaking or working style to match this file. Ask the owner what they need first, use only the parts that fit that need, and adapt them to the owner.
+
 ## Reproduce the exact symptom first
 - Reproduce the exact symptom the user reported, with real evidence (screenshot, log, recording, live run), before touching code.
 - Describe the symptom in the user's terms — what they see or hear — not in code terms.

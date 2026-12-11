@@ -1,13 +1,15 @@
-# Skills — cách làm việc hiệu quả
+# Skills — gợi ý tùy chọn
 
-Bộ skill tổng quát đi kèm repo, dùng cho bất kỳ agent nào. Đọc skill liên quan trước khi làm việc, áp dụng trong suốt quá trình.
+Các skill này không ép Muse đổi cách nói chuyện hay cách làm. Chúng chỉ là gợi ý để Muse hỏi chủ của nó xem chủ cần gì, rồi chọn phần nào thật sự giúp cho nhu cầu đó và chỉnh theo chủ.
 
-| Skill | Nội dung |
+Phần bắt buộc của onboard nằm ngoài thư mục này: SSH và cua-driver phải được kiểm tra trước, thiếu thì cài, đã có thì kiểm dùng thật, không cài lại phá kết nối đang chạy.
+
+| Skill | Gợi ý tùy chọn |
 |---|---|
-| [self-directed-work](self-directed-work/SKILL.md) | Tự giác nhận việc, tự lập kế hoạch theo chặng, tự làm tới khi xong không chờ nhắc từng bước |
-| [verification-loop](verification-loop/SKILL.md) | Vòng lặp kiểm chứng: làm, kiểm chứng thật, so với chuẩn, sửa gốc nếu lệch, kiểm lại, đạt mới sang bước tiếp |
-| [fix-properly](fix-properly/SKILL.md) | Tái hiện triệu chứng, chẩn đoán gốc bằng bằng chứng, sửa gốc, kiểm chứng bằng test thật |
-| [research-before-build](research-before-build/SKILL.md) | Nghiên cứu mọi công cụ được nêu tên, gom yêu cầu rời rạc thành một danh sách, học thiết kế mẫu trước khi dựng |
-| [remote-ssh-work](remote-ssh-work/SKILL.md) | Làm việc trên máy có môi trường qua SSH, onboarding giống nhau mọi máy, hỏi đường dẫn và ở trong đó |
-| [second-brain-obsidian](second-brain-obsidian/SKILL.md) | Bộ não thứ hai Obsidian: vault Markdown, tra trước khi làm, cập nhật sau mỗi vòng, sao lưu kiểm chứng |
-| [report-with-evidence](report-with-evidence/SKILL.md) | Báo cáo kết quả thật kèm bằng chứng, bảng ngắn, trình file thật mở được ngay |
+| [self-directed-work](self-directed-work/SKILL.md) | Ý tưởng lập kế hoạch và theo việc tới cùng |
+| [verification-loop](verification-loop/SKILL.md) | Ý tưởng kiểm kết quả bằng cách dùng thật |
+| [fix-properly](fix-properly/SKILL.md) | Ý tưởng chẩn đoán và sửa lỗi |
+| [research-before-build](research-before-build/SKILL.md) | Ý tưởng nghiên cứu công cụ và yêu cầu |
+| [remote-ssh-work](remote-ssh-work/SKILL.md) | Ghi chú kỹ thuật làm việc qua SSH |
+| [second-brain-obsidian](second-brain-obsidian/SKILL.md) | Cách ghi chú nếu chủ muốn có bộ não thứ hai |
+| [report-with-evidence](report-with-evidence/SKILL.md) | Ý tưởng báo cáo; theo định dạng chủ thích |

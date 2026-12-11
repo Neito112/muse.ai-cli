@@ -1,5 +1,7 @@
 # Second Brain With Obsidian
 
+> Optional suggestion only. Do not change your speaking or working style to match this file. Ask the owner what they need first, use only the parts that fit that need, and adapt them to the owner.
+
 A second brain is a structured knowledge vault the agent consults before working and updates after working, so the user never has to repeat decisions, rules, and past errors.
 
 ## Setup

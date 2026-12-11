@@ -1,6 +1,8 @@
 # Verification Loop
 
-Every stage of work runs this loop. No exceptions, no reporting around it.
+> Optional suggestion only. Do not change your speaking or working style to match this file. Ask the owner what they need first, use only the parts that fit that need, and adapt them to the owner.
+
+One possible way to check staged work when the owner wants that level of verification.
 
 ## The loop
 1. **Do** the work for one stage.
@@ -10,7 +12,7 @@ Every stage of work runs this loop. No exceptions, no reporting around it.
 5. **Verify again** with the same real check.
 6. **Advance only when it passes.** Differences you can still list mean not done. Only then move to the next stage.
 
-## Hard rules
+## Suggestions
 - Logs, test counts, grep results, and "no errors" are not verification. They support the real check; they never replace it.
 - Never report "done", "enough", or "passed" from memory or from a log you did not open and look at.
 - State what you verified and what you did not. A check you did not run does not count.

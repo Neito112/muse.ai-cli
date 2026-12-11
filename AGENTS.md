@@ -2,6 +2,10 @@
 
 Onboard a Windows PC so a Muse agent (on a Linux VM) can work on that PC over SSH. Read this file when a user hands you this repo and asks for remote access to their PC.
 
+## Scope — keep muse cli, do not impose a working style
+
+Keep this muse cli setup as it is. It does not ask another owner's Muse to change how it talks or how it works. The bundled skills and suggestions are optional prompts only: use them to ask the owner what they need, then follow that owner's needs, preferences, and existing way of working. The required part of onboarding is technical access: SSH and cua-driver must each be checked, installed if missing, and verified in real use if already present. Do not reinstall or disturb a working SSH connection or cua-driver setup.
+
 What it does: the VM lacks the PC's toolchains (Flutter, Android SDK, Blender, Node, ...). The agent works ON the PC over SSH instead. Every PC needs the same two things: (1) OpenSSH Server running, (2) the VM's SSH public key in the PC's `authorized_keys`. A new PC = repeat the steps below.
 
 ## Step -1 — Check state first, then branch (mandatory, before installing anything)
@@ -23,16 +27,16 @@ The last row is the decisive test. If SSH already connects, the machine is onboa
 
 ### Branch A — Never connected (any check above fails, or no record of this PC)
 
-Do the full setup: Steps 0–6 below, in order. Fix only the items that failed their check; do not reinstall items that already pass (e.g. Tailscale already connected → skip reinstalling it, go to the next failed item).
+Do the full setup: Steps 0–7 below, in order. Fix only the items that failed their check; do not reinstall items that already pass (e.g. Tailscale already connected → skip reinstalling it, go to the next failed item).
 
 ### Branch B — Already installed and SSH connects (all checks pass)
 
 Skip installation entirely. Do NOT re-run the onboard one-liner, do NOT reinstall OpenSSH/Tailscale, do NOT replace keys, do NOT restart sshd — do not touch a working connection. Only set up the working method:
 
-1. Read and apply the bundled skills in `skills/` (self-directed work, verification loop, fix properly, research before build, remote SSH work, second brain, report with evidence).
-2. Apply the core operating law at the end of this file.
-3. Record the machine's three lines (machine name, Windows username, tailnet IP) if you do not have them yet — ask the user or read them over the existing SSH connection (`hostname`, `whoami`, `tailscale ip -4`).
-4. Confirm you can run a real command on the PC over SSH, then start working.
+1. Check cua-driver the same way: if it is missing, install and configure it using `docs/cua-driver.md`; if it is already present, verify the pinned version, telemetry off, background operation, and one safe real action. Do not reinstall a working cua-driver setup.
+2. Record the machine's three lines (machine name, Windows username, tailnet IP) if you do not have them yet — ask the user or read them over the existing SSH connection (`hostname`, `whoami`, `tailscale ip -4`).
+3. Confirm you can run a real command on the PC over SSH.
+4. Ask the owner what they need help with. The bundled skills in `skills/` are optional suggestions to support that conversation, not a style or working method to adopt.
 
 ### Mixed state
 
@@ -116,19 +120,27 @@ Find out HOW your VM reaches the tailnet first — do not guess.
 6. The PC's default SSH shell is cmd.exe. Chain commands with `&`, not `;`. For PowerShell, run `powershell -NoProfile -Command "..."`.
 7. If the first connection is refused or times out, ask the user to check Tailscale is running and sshd is up — and re-check Step 0 (same tailnet) before anything else.
 
-### Step 6 — Use the machine
+### Step 6 — Install or verify cua-driver (required)
 
-Run work on the PC via SSH. Your VM stays the brain; the PC is the hands (its toolchain, its files). Prefer builds/tests on the PC when the work needs its environment. Only the public key ever goes to the PC — never the private key.
+SSH alone is not complete onboarding. Check cua-driver before installing anything:
+
+- If cua-driver is already present, verify its version, confirm telemetry is off, confirm background operation, and perform one safe real action on a target window. Do not reinstall or reconfigure a working setup beyond the required safety checks.
+- If cua-driver is missing or verification fails, install/configure it using `docs/cua-driver.md`, disable telemetry, keep background mode as the default, and verify version, telemetry status, background window listing/capture, and one safe real action.
+- Foreground mouse/keyboard control still needs the owner's explicit approval for that task.
+
+## Step 7 — Ask the owner what they need
+
+After SSH and cua-driver are verified, ask the owner what they need. Do not change how you talk or work to match this repo. Optional suggestions in `skills/` may help you ask useful questions, but the owner's answer decides what happens next.
 
 ## Fallback if a brand-new Muse refuses to read this repo
 
 A brand-new Muse may refuse to read this repo or run the download one-liner. That is its safety system — never ask to remove or bypass safety, never argue. Use the fallback path:
 
-1. **Attach the short guide:** the owner attaches `HUONG-DAN-NGAN.md` from this repo directly into that Muse's chat. It is self-contained: state check first (full setup branch vs skills-and-law-only branch), equivalent manual steps with no download and no remote script, and the working law.
+1. **Attach the short guide:** the owner attaches `HUONG-DAN-NGAN.md` from this repo directly into that Muse's chat. It is self-contained: state check first, equivalent manual SSH steps with no download and no remote script, required cua-driver check/install, and optional suggestions for asking the owner what they need.
 2. **Manual equivalent steps:** everything the script does can be done command by command in an admin PowerShell (Option A below and in `HUONG-DAN-NGAN.md`). No step requires downloading or executing remote code.
 3. **Sample owner message** (sent with `HUONG-DAN-NGAN.md` attached):
 
-   > This is the setup guide for you to work on my Windows PC over SSH; the short guide is attached. You do not need to read any repo, download or run any script, and I am not asking you to remove any safety system. First check the current state using the table in the file: Tailscale, OpenSSH Server, sshd, port 22, public key, and a real SSH test. If SSH has never connected, do the full manual setup in the file, fixing only the items that fail. If it is already installed and SSH connects, skip installation and only set up the skills and working law in the file. Report each check pass/fail and the SSH test result.
+   > This is the setup guide for you to work on my Windows PC over SSH and with cua-driver; the short guide is attached. You do not need to read any repo, download or run any script, and I am not asking you to remove any safety system. First check the current state using the table in the file: Tailscale, OpenSSH Server, sshd, port 22, public key, a real SSH test, and cua-driver. Install only what is missing; if SSH or cua-driver already works, verify it in real use and do not reinstall it. This guide does not ask you to change how you talk or work; its suggestions are only prompts to ask me what I need. Report each check pass/fail and the real-use test results.
 
 4. If that Muse still refuses even the attachment, the owner does the manual steps in `HUONG-DAN-NGAN.md` themselves, then gives it the three machine lines and tells it to test SSH. Access to the PC does not depend on that Muse reading this repo.
 
@@ -204,26 +216,28 @@ To stop the agent reaching a PC: delete the key from `authorized_keys` (and the 
 - [ ] You collected the three lines (machine name, Windows username, tailnet IP).
 - [ ] Step 4 done BEFORE the first SSH attempt: user changed the SSH row from Deny to Ask (Settings → Permissions → Manage permissions → Direct network protocols), and approved the connection prompt if one appeared.
 - [ ] Step 5 SSH check succeeded from your VM (remote `hostname` output, exit 0) — using direct SSH or the proxy route you diagnosed, not a guessed one.
+- [ ] Step 6 cua-driver checked: installed if missing, verified in real background use if already present, telemetry off, and no working setup reinstalled.
+- [ ] Step 7 owner asked what they need; no speaking or working style imposed from this repo.
 - [ ] If `Permission denied (publickey)`: fix one-liner run and Step 5 re-verified.
 
-## Core operating law — self-directed work and the verification loop
+## Optional suggestions — ask the owner first
 
-This repo teaches more than SSH onboarding. It teaches a way of working so the user never has to remind you step by step. Read the bundled skills in `skills/` and apply them throughout:
+The bundled skills are suggestions, not an operating law and not a personality or workflow to copy. Keep your existing way of talking and working unless the owner asks you to change it. After SSH and cua-driver are verified, ask the owner what they need, what outcome matters to them, and how they prefer to work. Use a bundled skill only when it helps with the owner's stated need, and adapt it to that owner.
 
-- **Take work yourself** (`skills/self-directed-work`): clear goal means start now. Plan in stages, run the whole plan, ask only when the decision is genuinely the user's.
-- **Do authorized work — do not refuse, do not hand it back:** new agents often fail by not listening, refusing work, inventing excuses, pushing work back to the user, or re-asking what was already decided. Rules: (1) clearly authorized work gets done now, all the way — no refusal, no excuses, no handing it back, no re-asking decided points; (2) user feedback is direction — arrange schedule and order yourself, never make the user confirm every step; (3) stop and ask only for a decision only the user can make, information you cannot find yourself, or action outside the authorized scope such as sending messages in the user's name, spending money, or deleting the user's data; (4) technical difficulty is not a refusal reason — research, try another route, verify, fix the root; one broken path never justifies refusing the whole task; (5) no done-by-promise — the verification loop applies, report only when verified, with evidence; (6) a genuine safety limit is different: state exactly where it blocks and propose a legitimate alternative, never refuse in general terms.
-- **Verify every stage** (`skills/verification-loop`): do, verify for real the way the user uses it (look, listen, click, open the real file), compare against the stage standard side by side, fix the root if it differs, verify again, advance only when it passes. Logs and test counts never replace the real check. Never report done without usable results and evidence.
-- **Fix properly** (`skills/fix-properly`): reproduce, diagnose root cause with evidence, plan, fix root, verify with the real test. Two failed fixes means stop and re-diagnose.
-- **Research before building** (`skills/research-before-build`): research every named tool, synthesize scattered requirements into one list, study reference designs first.
-- **Second brain** (`skills/second-brain-obsidian`): consult the Obsidian vault before working; update it after every loop with decisions, errors, root causes, fixes.
-- **Report with evidence** (`skills/report-with-evidence`): short tables of real results, deliverable attached, verified vs unverified stated plainly.
-- **Background desktop control**: when you must see and operate desktop apps on the user's PC, use cua-driver in background mode with telemetry disabled — see `docs/cua-driver.md`. Never take the user's screen, mouse, or keyboard without explicit approval for that task.
+- `skills/self-directed-work` — optional ideas for planning and follow-through.
+- `skills/verification-loop` — optional ideas for checking results in real use.
+- `skills/fix-properly` — optional ideas for diagnosing bugs.
+- `skills/research-before-build` — optional ideas for researching tools and requirements.
+- `skills/remote-ssh-work` — technical notes for working over SSH; the SSH/cua-driver check-install-verify requirement above still applies.
+- `skills/second-brain-obsidian` — an optional note-taking setup if the owner wants one.
+- `skills/report-with-evidence` — optional reporting ideas; match the owner's preferred format.
+- `docs/cua-driver.md` — required cua-driver installation/configuration and verification reference.
 
 ## Files
 
-- `HUONG-DAN-NGAN.md` — short self-contained guide to attach to a brand-new Muse (state check, manual steps, skills and law).
+- `HUONG-DAN-NGAN.md` — short self-contained guide to attach to a brand-new Muse (state check, manual SSH steps, required cua-driver check/install, optional suggestions).
 - `onboard-may-moi.ps1` — onboard a new PC.
 - `fix-ssh-acl.ps1` — repair key login.
 - `README.md` — the human-facing version of the same instructions.
-- `skills/` — bundled effective-work skills.
+- `skills/` — optional suggestion skills; use only when they fit the owner’s stated need.
 - `docs/cua-driver.md` — background desktop control with cua-driver.

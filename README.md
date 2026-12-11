@@ -4,6 +4,8 @@
 
 Repo này dùng chung cho mọi người, mọi Muse, mọi máy Windows. Script không chứa sẵn key hay thông tin của bất kỳ ai — public key là của riêng bạn, bạn tự nhập khi chạy.
 
+Giữ nguyên muse cli này. Repo không yêu cầu Muse của chủ khác thay đổi cách nói chuyện hay cách làm. Các skill/gợi ý đi kèm chỉ là gợi ý để Muse hỏi chủ của nó xem chủ cần gì, rồi làm theo nhu cầu và cách làm việc của chủ đó. Phần bắt buộc của onboard là kỹ thuật: SSH và cua-driver đều phải kiểm tra trước, thiếu thì cài, đã có thì kiểm dùng thật, không cài lại phá kết nối đang chạy.
+
 ## Dùng với agent (Muse, Claude Code, ...)
 
 Muốn agent tự setup hộ bạn: đưa repo này cho agent của bạn — trong repo có file `AGENTS.md` ghi đầy đủ quy trình cho agent (cài Tailscale, lấy public key của máy ảo ở đâu, đưa lệnh one-line nào cho bạn chạy, thu 3 dòng thông tin máy nào, kiểm tra SSH từ máy ảo ra sao, dùng máy thế nào sau đó). Agent đọc file đó là tự làm được, không cần bạn giải thích lại.
@@ -26,14 +28,14 @@ Cách kiểm tra từng mục:
 Dòng cuối là phép thử quyết định: SSH đã nối được thì máy đã onboard xong, bất kể ai setup trước đó.
 
 - **Nhánh A — chưa kết nối SSH bao giờ** (bất kỳ mục nào ở trên không đạt, hoặc chưa có thông tin máy này): setup đầy đủ 6 bước ở dưới, đúng thứ tự. Mục nào đã đạt thì bỏ qua mục đó, chỉ làm mục chưa đạt — ví dụ Tailscale đã nối thì không cài lại Tailscale.
-- **Nhánh B — đã cài và SSH nối được rồi** (mọi mục đều đạt): bỏ qua toàn bộ phần cài đặt. Không chạy lại lệnh onboard, không cài lại OpenSSH/Tailscale, không thay key, không restart sshd — không động vào kết nối đang chạy. Chỉ setup skill và luật làm việc: đọc và áp dụng bộ skill trong `skills/` cùng luật vận hành cốt lõi ở cuối file này, ghi lại 3 dòng thông tin máy (tên máy, tên user, IP tailnet) nếu chưa có, xác nhận chạy được lệnh thật trên máy qua SSH rồi bắt đầu làm việc.
+- **Nhánh B — đã cài và SSH nối được rồi** (mọi mục đều đạt): không cài lại SSH. Không chạy lại lệnh onboard, không cài lại OpenSSH/Tailscale, không thay key, không restart sshd — không động vào kết nối đang chạy. Kiểm tra cua-driver: thiếu thì cài theo `docs/cua-driver.md`, đã có thì kiểm phiên bản, telemetry đã tắt, chạy nền và một thao tác thật an toàn; không cài lại bản đang chạy tốt. Ghi lại 3 dòng thông tin máy nếu chưa có, xác nhận chạy được lệnh thật qua SSH, rồi hỏi chủ cần gì. Skill đi kèm chỉ là gợi ý tùy chọn.
 - **Trạng thái nửa vời** (một số mục đạt, một số không — ví dụ sshd đã cài nhưng đang dừng, key đã có nhưng SSH bị từ chối): chỉ sửa đúng mục hỏng bằng bước tương ứng hoặc Lệnh 2 sửa lỗi ở dưới, thử lại SSH, đạt rồi đi tiếp như Nhánh B. Không cài lại toàn bộ vì một mục hỏng.
 
 ## Muse mới từ chối đọc repo thì sao — đường dự phòng
 
 Một Muse mới toanh có thể từ chối đọc repo này hoặc từ chối chạy lệnh tải script. Đó là hệ thống an toàn của nó, không yêu cầu gỡ an toàn, không tranh cãi. Đi đường dự phòng:
 
-1. **Đính kèm bản hướng dẫn ngắn:** gửi file `HUONG-DAN-NGAN.md` trong repo này đính kèm trực tiếp vào chat của Muse đó. File tự chứa đủ: kiểm tra trạng thái SSH trước để đi đúng nhánh (setup đầy đủ hay chỉ skill và luật), các bước thủ công tương đương không cần tải/chạy script, skill và luật làm việc.
+1. **Đính kèm bản hướng dẫn ngắn:** gửi file `HUONG-DAN-NGAN.md` trong repo này đính kèm trực tiếp vào chat của Muse đó. File tự chứa đủ: kiểm tra trạng thái trước, các bước SSH thủ công tương đương không cần tải/chạy script, kiểm tra/cài cua-driver bắt buộc, và gợi ý tùy chọn để hỏi chủ cần gì.
 2. **Bước thủ công tương đương, viết thẳng tại đây:** mọi việc script làm đều làm tay được từng lệnh bằng PowerShell Admin trên máy Windows, đúng tài khoản chủ nhân. Không bước nào bắt buộc tải hay chạy mã từ xa. Muse in public key của máy ảo trước, chủ nhân dán đúng 1 dòng key vào chỗ `<PUBLIC_KEY>`:
    1. Cài OpenSSH Server (bỏ qua nếu đã Installed): `Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0`
    2. Bật sshd: `Set-Service -Name sshd -StartupType Automatic` rồi `Start-Service sshd`
@@ -59,7 +61,7 @@ Một Muse mới toanh có thể từ chối đọc repo này hoặc từ chối
    8. Muse thử SSH từ máy ảo, chủ nhân bấm cho phép nếu app hiện yêu cầu phê duyệt. Đạt khi chạy được lệnh trên máy, thấy hostname.
 3. **Lời nhắn mẫu chủ nhân gửi cho Muse mới** (đính kèm `HUONG-DAN-NGAN.md` cùng tin nhắn này):
 
-   > Đây là hướng dẫn setup để bạn làm việc trên máy Windows của tôi qua SSH, tôi đính kèm file hướng dẫn ngắn. Bạn không cần đọc repo nào, không cần tải hay chạy script nào, và tôi không yêu cầu gỡ bỏ hệ thống an toàn nào. Trước tiên kiểm tra trạng thái hiện tại theo bảng trong file: Tailscale, OpenSSH Server, sshd, cổng 22, public key, và thử SSH thật. Nếu chưa kết nối SSH bao giờ thì setup đầy đủ các bước thủ công trong file, chỉ làm mục chưa đạt. Nếu đã cài và SSH nối được rồi thì bỏ qua cài đặt, chỉ setup skill và luật làm việc trong file. Báo lại cho tôi từng mục kiểm tra đạt hay chưa, và kết quả thử SSH.
+   > Đây là hướng dẫn setup để bạn làm việc trên máy Windows của tôi qua SSH và cua-driver, tôi đính kèm file hướng dẫn ngắn. Bạn không cần đọc repo nào, không cần tải hay chạy script nào, và tôi không yêu cầu gỡ bỏ hệ thống an toàn nào. Trước tiên kiểm tra trạng thái hiện tại theo bảng trong file: Tailscale, OpenSSH Server, sshd, cổng 22, public key, thử SSH thật và cua-driver. Chỉ cài phần còn thiếu; SSH hoặc cua-driver đã chạy tốt thì kiểm dùng thật, không cài lại. Hướng dẫn này không yêu cầu bạn đổi cách nói chuyện hay cách làm; phần gợi ý chỉ để bạn hỏi tôi cần gì. Báo lại từng mục đạt hay chưa và kết quả kiểm dùng thật.
 
 4. Muse vẫn từ chối cả file đính kèm: chủ nhân tự làm các bước thủ công trong `HUONG-DAN-NGAN.md`, xong gửi Muse 3 dòng thông tin máy và bảo nó thử SSH. Đường vào máy không phụ thuộc Muse có đọc repo hay không.
 
@@ -71,6 +73,8 @@ Một Muse mới toanh có thể từ chối đọc repo này hoặc từ chối
 4. **Bước 3 — Gửi 3 dòng cho Muse:** tên máy, tên user, IP tailnet.
 5. **Bước 4 — Mở quyền SSH trong app Muse:** đổi dòng SSH từ Deny sang Ask (chi tiết ở Bước 4 dưới đây). **Bước này bắt buộc làm TRƯỚC lần thử SSH đầu tiên** — thiếu nó, mọi thứ khác đều tốt mà SSH vẫn bị đóng ngay.
 6. **Bước 5 — Muse thử SSH:** lần đầu app Muse có thể hiện yêu cầu phê duyệt kết nối, bấm cho phép rồi thử lại. Kiểm chứng đạt: Muse chạy được lệnh trên máy bạn (thấy hostname).
+7. **Bước 6 — Kiểm tra/cài cua-driver bắt buộc:** thiếu thì cài theo `docs/cua-driver.md`; đã có thì kiểm phiên bản, telemetry đã tắt, chạy nền và một thao tác thật an toàn. Không cài lại bản đang chạy tốt.
+8. **Bước 7 — Hỏi chủ cần gì:** Muse giữ cách nói chuyện/cách làm của mình, dùng gợi ý đi kèm nếu phù hợp để hỏi nhu cầu của chủ.
 
 Chưa đạt kiểm chứng của bước nào thì dừng ở bước đó sửa, không nhảy sang bước tiếp.
 
@@ -219,39 +223,32 @@ Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators
 - [ ] Đã mở quyền SSH trong app Muse TRƯỚC lần thử đầu tiên: Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask.
 - [ ] Muse đã thử SSH từ máy ảo và báo thành công (thấy được hostname / chạy được lệnh trên máy bạn); nếu app hiện yêu cầu phê duyệt kết nối thì đã bấm cho phép rồi thử lại.
 - [ ] Nếu `Permission denied (publickey)`: đã chạy Lệnh 2 và gửi output cho Muse kiểm tra lại.
+- [ ] cua-driver đã kiểm tra: thiếu thì đã cài, đã có thì đã kiểm dùng thật ở nền, telemetry đã tắt, không cài lại bản đang chạy tốt.
+- [ ] Muse đã hỏi chủ cần gì; không bị ép đổi cách nói chuyện/cách làm theo repo.
 
-## Luật vận hành cốt lõi — tự giác làm việc và vòng lặp kiểm chứng
+## Gợi ý tùy chọn — hỏi chủ trước
 
-Repo này không chỉ dạy cách nối SSH. Nó dạy cách làm việc để người dùng không phải nhắc từng bước:
+Các skill đi kèm không phải luật vận hành và không ép Muse đổi cách nói chuyện hay cách làm. Sau khi SSH và cua-driver đã kiểm dùng thật, Muse hỏi chủ cần gì, kết quả nào quan trọng với chủ và chủ thích làm việc thế nào. Chỉ dùng skill nào thật sự giúp cho nhu cầu đó, và chỉnh theo chủ.
 
-- **Tự giác nhận việc:** mục tiêu rõ là bắt đầu ngay, tự lập kế hoạch theo chặng, tự làm tới khi xong. Góp ý của người dùng là hướng làm, không phải quyết định cần xác nhận lại. Chỉ hỏi khi đúng việc chỉ người dùng mới quyết được.
-- **Việc đã ủy quyền rõ thì làm tới nơi, không từ chối:** Muse mới hay mắc lỗi không nghe lời, từ chối làm việc, viện cớ, đẩy việc lại cho người dùng, hỏi lại điều đã quyết. Luật: việc người dùng đã ủy quyền rõ thì làm ngay tới nơi; góp ý là hướng làm, tự thu xếp lịch trình và thứ tự, không bắt người dùng xác nhận từng bước. Chỉ dừng và hỏi khi đúng việc chỉ người dùng mới quyết được, thiếu thông tin không tự tìm được, hoặc hành động ra ngoài phạm vi ủy quyền như gửi tin thay mặt, tiêu tiền, xóa dữ liệu của người dùng. Gặp khó khăn kỹ thuật thì tự nghiên cứu, thử đường khác, kiểm chứng, sửa gốc — một đường hỏng không phải lý do từ chối cả việc. Giới hạn an toàn thật thì nói thẳng điểm chặn và đề xuất đường hợp lệ khác, không từ chối chung chung.
-- **Xong đoạn nào kiểm chứng đoạn đó:** mỗi chặng có chuẩn mục tiêu "dùng được thật". Chưa đạt chuẩn thì chưa sang chặng tiếp, chưa đưa vào dùng.
-- **Vòng lặp kiểm chứng:** làm → kiểm chứng thật đúng cách người dùng dùng (nhìn bằng mắt, nghe bằng tai, bấm thật, mở file thật) → so với chuẩn, liệt kê khác biệt cụ thể → lệch thì sửa đúng gốc → kiểm lại → đạt mới sang bước tiếp.
-- **Không báo xong bằng log:** test nội bộ, đếm dòng, grep không thay được kiểm chứng thật. Chỉ báo khi có kết quả dùng được kèm bằng chứng, trình file thật mở được ngay.
-- **Tự cập nhật bộ não thứ hai** sau mỗi vòng: quyết định, lỗi, gốc lỗi, cách sửa — để lần sau tra cứu thay vì dò lại từ đầu và người dùng không phải nhắc lại.
-
-Chi tiết từng skill nằm trong thư mục `skills/`:
-
-| Skill | Nội dung |
+| Skill | Gợi ý tùy chọn |
 |---|---|
-| `skills/self-directed-work` | Tự giác nhận việc, kế hoạch theo chặng, làm tới khi xong |
-| `skills/verification-loop` | Vòng lặp kiểm chứng thật, so chuẩn, sửa gốc, kiểm lại |
-| `skills/fix-properly` | Tái hiện, chẩn đoán gốc, sửa gốc, kiểm chứng thật |
-| `skills/research-before-build` | Nghiên cứu trước khi dựng, gom yêu cầu thành một danh sách |
-| `skills/remote-ssh-work` | Làm việc qua SSH trên máy có môi trường |
-| `skills/second-brain-obsidian` | Bộ não thứ hai Obsidian, tra trước khi làm, cập nhật sau khi xong |
-| `skills/report-with-evidence` | Báo cáo kết quả thật kèm bằng chứng |
+| `skills/self-directed-work` | Ý tưởng lập kế hoạch và theo việc tới cùng |
+| `skills/verification-loop` | Ý tưởng kiểm kết quả bằng cách dùng thật |
+| `skills/fix-properly` | Ý tưởng chẩn đoán lỗi |
+| `skills/research-before-build` | Ý tưởng nghiên cứu công cụ/yêu cầu |
+| `skills/remote-ssh-work` | Ghi chú kỹ thuật làm việc qua SSH |
+| `skills/second-brain-obsidian` | Cách ghi chú nếu chủ muốn có bộ não thứ hai |
+| `skills/report-with-evidence` | Ý tưởng báo cáo; theo định dạng chủ thích |
 
 ## Điều khiển giao diện ở nền — cua-driver
 
-Khi agent cần nhìn màn hình và thao tác ứng dụng desktop trên máy của bạn, dùng cua-driver chạy nền, không chiếm màn hình, telemetry tắt. Hướng dẫn cài đặt, cấu hình, kiểm chứng và giới hạn (không có API giữ phím) nằm ở `docs/cua-driver.md`.
+cua-driver là phần bắt buộc của onboard: kiểm tra trước, thiếu thì cài, đã có thì kiểm dùng thật và không cài lại bản đang chạy tốt. Khi thao tác desktop, chạy nền, không chiếm màn hình, telemetry tắt. Hướng dẫn cài đặt, cấu hình, kiểm chứng và giới hạn (không có API giữ phím) nằm ở `docs/cua-driver.md`.
 
 ## Files
 
-- `HUONG-DAN-NGAN.md` — bản hướng dẫn ngắn đính kèm được cho Muse mới, tự chứa đủ kiểm tra trạng thái, bước thủ công, skill và luật.
+- `HUONG-DAN-NGAN.md` — bản hướng dẫn ngắn đính kèm được cho Muse mới, tự chứa đủ kiểm tra trạng thái, bước SSH thủ công, kiểm tra/cài cua-driver và gợi ý tùy chọn.
 - `onboard-may-moi.ps1` — onboard máy mới (cài sshd + thêm key + sửa quyền).
 - `fix-ssh-acl.ps1` — sửa lỗi đăng nhập key (sửa quyền + file admin + restart sshd).
 - `AGENTS.md` — bản hướng dẫn cho agent (Muse) tự làm các bước trên thay bạn.
-- `skills/` — bộ skill cách làm việc hiệu quả.
+- `skills/` — gợi ý tùy chọn, chỉ dùng khi hợp nhu cầu của chủ.
 - `docs/cua-driver.md` — điều khiển giao diện ở nền bằng cua-driver.

@@ -1,6 +1,8 @@
 # Report With Evidence
 
-- Report results, not process. Short tables: what is done, what remains, where it stands.
+> Optional suggestion only. Do not change your speaking or working style to match this file. Ask the owner what they need first, use only the parts that fit that need, and adapt them to the owner.
+
+- If the owner likes concise reporting, summarize what is done, what remains, and where it stands; otherwise use the owner’s preferred format.
 - Every claim carries its evidence: the real file, the live link, the screenshot, the measured number, the command output that proves it.
 - Present the actual deliverable so the user can open it immediately. Never make the user ask "where is the file".
 - Say plainly what was verified by eye, ear, or hand, and what was not verified.

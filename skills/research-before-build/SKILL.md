@@ -1,5 +1,7 @@
 # Research Before You Build
 
+> Optional suggestion only. Do not change your speaking or working style to match this file. Ask the owner what they need first, use only the parts that fit that need, and adapt them to the owner.
+
 ## Research every named thing first
 - Search the web for every product, tool, CLI, service, or API the user names before writing its name into an app or plan.
 - Verify the exact binary, current name, login method, and whether it needs a key. Use what you found, not the user's shorthand.

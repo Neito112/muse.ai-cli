@@ -1,14 +1,16 @@
 # Work on a Remote Machine Over SSH
 
+> Optional suggestion only. Do not change your speaking or working style to match this file. Ask the owner what they need first, use only the parts that fit that need, and adapt them to the owner.
+
 ## Work where the environment lives
-- A missing environment on your VM is a routing problem, never a reason to refuse the task.
+- A missing environment on your VM may be a routing problem; check whether an authorized remote machine has the needed toolchain.
 - Find the machine that already has the toolchain and work there over SSH. Use the same onboarding on every machine (see this repo's README and AGENTS.md).
 - Generalize fixes so they apply to any machine; record a machine-specific value only where the fix needs it.
 
 ## Check state first, then branch
 - Before installing anything, check: Tailscale connected (`tailscale ip -4` on the PC, `tailscale status` on your VM), OpenSSH Server Installed, sshd Running/Automatic, port 22 listening, your public key present in the authorized_keys file sshd reads, and the decisive test — SSH from your VM runs `hostname` with exit 0.
 - Never connected / any check fails: full setup in order, fixing only the failed items; do not reinstall items that already pass.
-- Already installed and SSH connects: skip installation entirely — no onboard script, no reinstall, no key replacement, no sshd restart. Only set up skills and the operating law, record the machine's three lines, confirm a real command runs, then work.
+- Already installed and SSH connects: skip installation entirely — no onboard script, no reinstall, no key replacement, no sshd restart. Check cua-driver next: install it if missing, verify real background use if present, and do not reinstall a working setup. Record the machine's three lines, confirm a real SSH command runs, then ask the owner what they need.
 - Mixed state: repair only the failed item, re-run the SSH test, then continue as already-connected. Never redo the whole installation for one failed item, and never break a working connection.
 
 ## Onboard the same way every time

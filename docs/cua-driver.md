@@ -4,7 +4,11 @@ cua-driver (Cua Driver, mã nguồn mở của trycua) cho agent nhìn màn hìn
 
 Nguồn: https://github.com/trycua/cua · tài liệu https://cua.ai/docs/cua-driver · kiểm chứng bản phát hành ngày 2026-12-08 (dòng 0.73.x, phát hành nhanh, chưa tới 1.0 — ghim một phiên bản đã kiểm chứng thay vì luôn lấy bản mới nhất).
 
-## Cài đặt
+## Kiểm tra trước — phần bắt buộc của onboard
+
+cua-driver là phần bắt buộc cùng với SSH. Kiểm tra trước khi cài: phiên bản hiện có, telemetry đã tắt chưa, chạy nền được không và một thao tác thật an toàn trên cửa sổ đích có hiệu ứng không. Đã chạy tốt thì giữ nguyên, không cài lại. Thiếu hoặc kiểm chứng không đạt thì mới cài/cấu hình theo phần dưới rồi kiểm lại dùng thật.
+
+## Cài đặt khi còn thiếu
 
 Windows (PowerShell):
 
