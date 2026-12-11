@@ -10,9 +10,11 @@ Giữ nguyên muse cli. Không ép Muse đổi cách nói chuyện hay cách là
 
 ## Bật quyền SSH trong Muse
 
-![Ảnh minh họa: Settings, Permissions, Manage permissions nếu có, Direct network protocols, dòng SSH chọn Ask](assets/images/ssh-permission-setup.svg)
+![Ảnh chụp thật Cài đặt Muse: chọn Quyền rồi Quản lý quyền](assets/images/ssh-permission-settings-real.svg)
 
-Bấm theo ảnh. Đạt: dòng **SSH** hiện **Ask**, không còn **Deny**.
+![Ảnh chụp thật Giao thức mạng trực tiếp: bật SSH đi](assets/images/ssh-permission-direct-real.svg)
+
+Bấm **1 Quyền → 2 Quản lý quyền → Giao thức mạng trực tiếp → bật SSH đi**.
 
 Quay lại chat, bảo Muse thử SSH và bấm cho phép đúng máy đích.
 
