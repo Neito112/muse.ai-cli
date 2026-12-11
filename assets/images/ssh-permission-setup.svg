@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+<title id="title">Bật quyền SSH trong Muse</title>
+<desc id="desc">Ảnh minh họa: Settings, Permissions, Manage permissions nếu có, Direct network protocols, dòng SSH chọn Ask.</desc>
+<rect width="1400" height="820" fill="#f8f8f6"/>
+<style>
+text{font-family:Arial,'Noto Sans',sans-serif;fill:#191919}.h{font-size:44px;font-weight:700}.sub{font-size:26px;fill:#5a5a5a}.step{font-size:30px}.hot{font-weight:700;fill:#9b1a1e}.row{font-size:30px}.small{font-size:24px;fill:#787878}
+</style>
+<text x="60" y="82" class="h">Bật quyền SSH trong Muse</text>
+<text x="60" y="128" class="sub">Ảnh minh họa đường bấm</text>
+<g>
+<rect x="60" y="190" width="500" height="62" rx="16" fill="#fff" stroke="#dcdcd7"/><text x="90" y="231" class="step">1&#160;&#160;Settings</text>
+<rect x="60" y="272" width="500" height="62" rx="16" fill="#fff" stroke="#dcdcd7"/><text x="90" y="313" class="step">2&#160;&#160;Permissions</text>
+<rect x="60" y="354" width="500" height="62" rx="16" fill="#fff" stroke="#dcdcd7"/><text x="90" y="395" class="step">3&#160;&#160;Manage permissions</text>
+<rect x="60" y="436" width="500" height="62" rx="16" fill="#fff" stroke="#dcdcd7"/><text x="90" y="477" class="step">4&#160;&#160;Direct network protocols</text>
+<rect x="60" y="518" width="500" height="62" rx="16" fill="#ffeeec" stroke="#cf3b42" stroke-width="3"/><text x="90" y="559" class="step hot">5&#160;&#160;SSH: chọn Ask</text>
+</g>
+<rect x="650" y="170" width="690" height="550" rx="28" fill="#fff" stroke="#d7d7d0" stroke-width="2"/>
+<path d="M650 198a28 28 0 0 1 28-28h634a28 28 0 0 1 28 28v47H650z" fill="#1c1c20"/>
+<text x="700" y="218" class="row" font-weight="700" fill="#fff" style="fill:#fff">Settings&#160;&#160;›&#160;&#160;Permissions</text>
+<g>
+<rect x="700" y="285" width="590" height="72" rx="16" fill="#f8f8f6" stroke="#e1e1da"/><text x="735" y="331" class="row">Manage permissions</text><text x="1245" y="331" class="row" text-anchor="end" fill="#5a5a5a">›</text>
+<rect x="700" y="377" width="590" height="72" rx="16" fill="#f8f8f6" stroke="#e1e1da"/><text x="735" y="423" class="row">Direct network protocols</text><text x="1245" y="423" class="row" text-anchor="end" fill="#5a5a5a">›</text>
+<rect x="700" y="469" width="590" height="72" rx="16" fill="#ffeeec" stroke="#cf3b42" stroke-width="4"/><text x="735" y="515" class="row hot">SSH</text>
+<rect x="1040" y="483" width="110" height="44" rx="22" fill="#fff" stroke="#bebeb9"/><text x="1095" y="513" class="small" text-anchor="middle">Deny</text>
+<rect x="1165" y="481" width="100" height="48" rx="24" fill="#9b1a1e"/><text x="1215" y="514" class="row" font-weight="700" text-anchor="middle" style="fill:#fff">Ask</text>
+<rect x="700" y="561" width="590" height="72" rx="16" fill="#f8f8f6" stroke="#e1e1da"/><text x="735" y="607" class="row">HTTP</text><text x="1245" y="607" class="row" text-anchor="end" fill="#5a5a5a">Ask</text>
+<rect x="700" y="653" width="590" height="72" rx="16" fill="#f8f8f6" stroke="#e1e1da"/><text x="735" y="699" class="row">HTTPS</text><text x="1245" y="699" class="row" text-anchor="end" fill="#5a5a5a">Allow</text>
+</g>
+<text x="700" y="782" class="step hot">Đạt: dòng SSH hiện Ask, không còn Deny.</text>
+</svg>
