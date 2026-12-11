@@ -10,11 +10,14 @@ Giữ nguyên muse cli. Không ép Muse đổi cách nói chuyện hay cách là
 
 ## Bật quyền SSH trong Muse
 
-![Ảnh chụp thật Cài đặt Muse: chọn Quyền rồi Quản lý quyền](assets/images/ssh-permission-settings-real.svg)
+1. **Cài đặt → Quyền**, cuộn tới **Quản lý quyền**.
+2. Ấn **“Giao thức mạng trực tiếp”** — phải ấn vào dòng này mới thấy SSH.
 
-![Ảnh chụp thật Giao thức mạng trực tiếp: bật SSH đi](assets/images/ssh-permission-direct-real.svg)
+![Ảnh chụp thật: ấn dòng Giao thức mạng trực tiếp trong Quản lý quyền](assets/images/ssh-permission-settings-real.svg)
 
-Bấm **1 Quyền → 2 Quản lý quyền → Giao thức mạng trực tiếp → bật SSH đi**.
+3. Bật **“SSH đi”**.
+
+![Ảnh chụp thật sau khi ấn Giao thức mạng trực tiếp: bật SSH đi](assets/images/ssh-permission-direct-real.svg)
 
 Quay lại chat, bảo Muse thử SSH và bấm cho phép đúng máy đích.
 
@@ -65,7 +68,7 @@ Một Muse mới toanh có thể từ chối đọc repo này hoặc từ chối
       icacls 'C:\ProgramData\ssh\administrators_authorized_keys' /inheritance:r /grant:r 'SYSTEM:F' /grant:r 'BUILTIN\Administrators:F'
       ```
    6. Kiểm tra cổng 22: `Test-NetConnection -ComputerName localhost -Port 22`, gửi Muse 3 dòng tên máy, tên user, IP tailnet.
-   7. Trước lần thử SSH đầu tiên: app Muse → Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask.
+   7. Trước lần thử SSH đầu tiên: app Muse → Cài đặt → Quyền → Quản lý quyền → ấn “Giao thức mạng trực tiếp” → bật “SSH đi”.
    8. Muse thử SSH từ máy ảo, chủ nhân bấm cho phép nếu app hiện yêu cầu phê duyệt. Đạt khi chạy được lệnh trên máy, thấy hostname.
 3. **Lời nhắn mẫu chủ nhân gửi cho Muse mới** (đính kèm `HUONG-DAN-NGAN.md` cùng tin nhắn này):
 
@@ -200,7 +203,7 @@ Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators
 
 | Triệu chứng | Nguyên nhân hay gặp nhất | Làm gì |
 |---|---|---|
-| sshd Running, cổng 22 Listen, `Test-NetConnection` tới `<tailnet-ip>` cổng 22 True, Tailscale thấy cả 2 máy, nhưng SSH bị đóng ngay trước khi bắt tay | SSH bị chặn ở Permissions của Muse: dòng SSH trong Direct network protocols đang để Deny. Khởi động lại máy không sửa được | Trong app Muse: Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask. Rồi bảo Muse thử lại, bấm cho phép khi app hiện yêu cầu phê duyệt kết nối (xem Bước 4) |---|
+| sshd Running, cổng 22 Listen, `Test-NetConnection` tới `<tailnet-ip>` cổng 22 True, Tailscale thấy cả 2 máy, nhưng SSH bị đóng ngay trước khi bắt tay | SSH bị chặn ở Permissions của Muse: dòng SSH trong Direct network protocols đang để Deny. Khởi động lại máy không sửa được | Trong app Muse: Cài đặt → Quyền → Quản lý quyền → ấn “Giao thức mạng trực tiếp” → bật “SSH đi”. Rồi bảo Muse thử lại, bấm cho phép khi app hiện yêu cầu phê duyệt kết nối (xem Bước 4) |---|
 | Muse SSH timeout / không tới được máy | Máy Windows và Muse ở 2 tailnet khác nhau (đăng nhập Tailscale khác tài khoản) | Đăng nhập Tailscale trên máy Windows bằng đúng tài khoản Muse dùng (hỏi lại Muse), rồi chạy `tailscale ip -4` kiểm tra |
 | Muse SSH timeout | Tailscale chưa chạy trên máy Windows | Mở app Tailscale, kiểm tra trạng thái Connected; chạy `tailscale status` xem máy có trong mạng không |
 | `Connection refused` cổng 22 | sshd chưa chạy hoặc chưa cài | Mở PowerShell Admin: `Get-Service sshd` phải là Running; chưa có thì chạy lại Bước 2 |
@@ -217,7 +220,7 @@ Script sửa quyền file key, thêm key vào `C:\ProgramData\ssh\administrators
 - [ ] Đã hỏi Muse lấy public key (dòng bắt đầu bằng `ssh-ed25519`), không tự chạy `cat` trên máy Windows.
 - [ ] Đã chạy Lệnh 1 bằng PowerShell Admin, bấm Yes UAC bằng đúng tài khoản Windows, dán key đúng 1 dòng.
 - [ ] Đã gửi 3 dòng (tên máy, tên user, IP tailnet) cho Muse.
-- [ ] Đã mở quyền SSH trong app Muse TRƯỚC lần thử đầu tiên: Settings → Permissions → Manage permissions → Direct network protocols → dòng SSH đổi Deny sang Ask.
+- [ ] Đã mở quyền SSH trong app Muse TRƯỚC lần thử đầu tiên: Cài đặt → Quyền → Quản lý quyền → ấn “Giao thức mạng trực tiếp” → bật “SSH đi”.
 - [ ] Muse đã thử SSH từ máy ảo và báo thành công (thấy được hostname / chạy được lệnh trên máy bạn); nếu app hiện yêu cầu phê duyệt kết nối thì đã bấm cho phép rồi thử lại.
 - [ ] Nếu `Permission denied (publickey)`: đã chạy Lệnh 2 và gửi output cho Muse kiểm tra lại.
 - [ ] cua-driver đã kiểm tra: thiếu thì đã cài, đã có thì đã kiểm dùng thật ở nền, telemetry đã tắt, không cài lại bản đang chạy tốt.
