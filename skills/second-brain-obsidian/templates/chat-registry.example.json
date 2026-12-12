@@ -1,0 +1,1 @@
+{"chats":[{"chat_id":"<durable-chat-id>","display_name":"<real chat name>","group":"<group the owner chose>","label":"<heading the owner chose>","renamed_at":null,"state":"active"}],"note":"Single source of truth for chat names/labels, keyed by durable chat_id. Generated and reconciled inside the owner's own vault; never hand-write chat names elsewhere.","version":1}

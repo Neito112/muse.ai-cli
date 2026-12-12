@@ -229,7 +229,9 @@ The bundled skills are suggestions, not an operating law and not a personality o
 - `skills/fix-properly` — optional ideas for diagnosing bugs.
 - `skills/research-before-build` — optional ideas for researching tools and requirements.
 - `skills/remote-ssh-work` — technical notes for working over SSH; the SSH/cua-driver check-install-verify requirement above still applies.
-- `skills/second-brain-obsidian` — an optional note-taking setup if the owner wants one.
+- `skills/second-brain-obsidian` — an optional second-brain setup if the owner wants one: lookup gate (vault + real source, reports name the note consulted), token-saving `brain.py` lookup (list/search/get/status) with clean templates, standard project note, chat-channel registry keyed by `chat_id` with label sync, one-source display sync, secret scan before pushing, new rules replace and remove old ones. No private data ships with it; the vault is created fresh for the owner.
+- `skills/working-rules` — optional working rules if the owner wants them: analyse before acting, consult vault + real source, fix the root cause, verify like the user (seen/heard/clicked), plan before results, never report done before checking, sweep the whole related surface, file/folder discipline, ask little and carry work through inside the granted scope.
+- `skills/conversation-style` — optional conversation style if the owner wants it: ask how they want to be addressed and called, short but complete, no formulaic openings or filler, no parroting, report real results with stuck points and decisions needing the owner, no process display. The owner chooses the style; never impose anyone else's pronouns or forms of address.
 - `skills/report-with-evidence` — optional reporting ideas; match the owner's preferred format.
 - `docs/cua-driver.md` — required cua-driver installation/configuration and verification reference.
 

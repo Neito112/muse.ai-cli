@@ -11,5 +11,7 @@ Phần bắt buộc của onboard nằm ngoài thư mục này: SSH và cua-driv
 | [fix-properly](fix-properly/SKILL.md) | Ý tưởng chẩn đoán và sửa lỗi |
 | [research-before-build](research-before-build/SKILL.md) | Ý tưởng nghiên cứu công cụ và yêu cầu |
 | [remote-ssh-work](remote-ssh-work/SKILL.md) | Ghi chú kỹ thuật làm việc qua SSH |
-| [second-brain-obsidian](second-brain-obsidian/SKILL.md) | Cách ghi chú nếu chủ muốn có bộ não thứ hai |
+| [second-brain-obsidian](second-brain-obsidian/SKILL.md) | Bộ não thứ hai nếu chủ muốn: cổng tra cứu, tool tiết kiệm token, mẫu ghi chú, sổ đăng ký kênh chat, quét secret |
+| [working-rules](working-rules/SKILL.md) | Quy tắc làm việc nếu chủ muốn: phân tích trước, sửa đúng gốc, kiểm chứng thật, kỷ luật file |
+| [conversation-style](conversation-style/SKILL.md) | Cách trò chuyện nếu chủ muốn: hỏi xưng hô/gọi tên, ngắn đủ ý, báo kết quả thật |
 | [report-with-evidence](report-with-evidence/SKILL.md) | Ý tưởng báo cáo; theo định dạng chủ thích |

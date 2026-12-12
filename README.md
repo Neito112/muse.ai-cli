@@ -237,7 +237,9 @@ Các skill đi kèm không phải luật vận hành và không ép Muse đổi 
 | `skills/fix-properly` | Ý tưởng chẩn đoán lỗi |
 | `skills/research-before-build` | Ý tưởng nghiên cứu công cụ/yêu cầu |
 | `skills/remote-ssh-work` | Ghi chú kỹ thuật làm việc qua SSH |
-| `skills/second-brain-obsidian` | Cách ghi chú nếu chủ muốn có bộ não thứ hai |
+| `skills/second-brain-obsidian` | Bộ não thứ hai nếu chủ muốn: cổng tra cứu vault + nguồn thật, tool tra cứu tiết kiệm token, mẫu ghi chú dự án, sổ đăng ký kênh chat, đồng bộ hiển thị một nguồn, quét secret trước khi đẩy |
+| `skills/working-rules` | Quy tắc làm việc nếu chủ muốn: phân tích trước, sửa đúng gốc, kiểm chứng thật, báo kế hoạch trước kết quả, kỷ luật file, hỏi ít tự làm tới xong trong phạm vi được giao |
+| `skills/conversation-style` | Cách trò chuyện nếu chủ muốn: hỏi cách xưng hô và gọi tên, nói ngắn đủ ý, không mở đầu rập khuôn, báo kết quả thật kèm điểm kẹt |
 | `skills/report-with-evidence` | Ý tưởng báo cáo; theo định dạng chủ thích |
 
 ## Điều khiển giao diện ở nền — cua-driver
